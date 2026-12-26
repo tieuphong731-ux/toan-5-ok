@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Toán Lớp 5 • Trắc Nghiệm Theo Từng Dạng</title>
+  <!-- Google Fonts: Inter with full Vietnamese diacritics support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind with class-based dark mode and Inter font
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Tone.js for gentle synthesized sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <style>
+    /* Custom typography, stacked fraction styling, and subtle animations */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clean textbook-style stacked fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.14em;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 0.22em 0.08em;
+    }
+    .frac > span:last-child {
+      padding: 0.08em 0.22em 0;
+    }
+    .mixed-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.08em;
+      vertical-align: middle;
+    }
+
+    /* Smooth view transitions */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle shake animation on incorrect selection */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-5px); }
+      55% { transform: translateX(5px); }
+      80% { transform: translateX(-3px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.36s ease;
+    }
+
+    /* Pop animation on correct selection */
+    @keyframes gentlePop {
+      0% { transform: scale(0.985); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: gentlePop 0.28s ease;
+    }
+
+    /* Confetti particles for high score celebration */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 100;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 overflow-x-hidden">
+  <!-- App Header (Sticky, clean, minimal) -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home link -->
+      <button type="button" id="btn-home-logo" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center shadow-sm shadow-indigo-500/30 group-hover:scale-105 transition-transform shrink-0">
+          <!-- Inline SVG Math Logo -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 8h6" />
+            <path d="M12 5v6" />
+            <path d="M9 14h6" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Toán Lớp 5</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Ôn cuối HK I • 13 đề (148 câu)</div>
+        </div>
+      </button>
+
+      <!-- Utility Controls: Sound & Theme -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Sound toggle button -->
+        <button type="button" id="btn-toggle-sound" aria-label="Bật tắt âm thanh" title="Bật/tắt âm thanh" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <!-- Dark mode toggle button -->
+        <button type="button" id="btn-toggle-theme" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng/tối" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg id="icon-moon" class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content Container -->
+  <main id="app-main" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-20">
+    <!-- Rendered dynamically by JavaScript -->
+  </main>
+
+  <!-- Modal: Quick Theory Reference during Quiz -->
+  <div id="modal-theory" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-2xl max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">📖</span>
+          <h3 id="modal-theory-title" class="font-bold text-base sm:text-lg truncate text-slate-900 dark:text-white">Lý thuyết cần nhớ</h3>
+        </div>
+        <button type="button" id="btn-close-theory-modal" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Đóng lý thuyết">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-theory-body" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Custom Confirmation Dialog (replaces confirm() / alert()) -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div id="modal-confirm-icon" class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-4">⚠️</div>
+      <h3 id="modal-confirm-title" class="font-bold text-lg text-slate-900 dark:text-white mb-2">Xác nhận</h3>
+      <p id="modal-confirm-text" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" id="btn-confirm-cancel" class="px-4 py-2.5 rounded-xl font-semibold text-sm border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Hủy</button>
+        <button type="button" id="btn-confirm-ok" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Message -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-lg pointer-events-none"></div>
+
+  <!-- Confetti Container -->
+  <div id="confetti-layer"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. HELPER FUNCTIONS FOR FORMATTING & MATH DISPLAY
+     * ============================================================================
+     */
+
+    // Create textbook-style stacked HTML fraction
+    const F = (num, den) => `<span class="frac"><span>${num}</span><span>${den}</span></span>`;
+    // Create mixed number HTML (e.g., 4 and 3/4)
+    const M = (whole, num, den) => `<span class="mixed-num"><span class="font-semibold">${whole}</span>${F(num, den)}</span>`;
+
+    /**
+     * Generates clean SVG geometric illustrations for theory cards & quiz questions
+     * @param {Object} geo - Geometry descriptor
+     * @returns {string} Inline SVG markup
+     */
+    function renderGeoSVG(geo) {
+      if (!geo) return '';
+      const isDarkStroke = 'currentColor';
+
+      // General triangle with base (a) and dashed altitude (h)
+      if (geo.type === 'triangle') {
+        const baseLbl = geo.base || 'a';
+        const heightLbl = geo.height || 'h';
+        const areaLbl = geo.area || '';
+        return `
+          <svg viewBox="0 0 260 148" class="w-full max-w-[260px] mx-auto h-auto text-sky-700 dark:text-sky-300" aria-label="Hình tam giác">
+            <polygon points="30,116 230,116 146,24" fill="rgba(14,165,233,0.12)" stroke="${isDarkStroke}" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="146" y1="24" x2="146" y2="116" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4" />
+            <polyline points="146,105 157,105 157,116" fill="none" stroke="#f59e0b" stroke-width="2" />
+            <circle cx="146" cy="24" r="3" fill="${isDarkStroke}" />
+            <text x="155" y="76" font-size="13" font-weight="700" fill="#d97706">${heightLbl}</text>
+            <text x="130" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="${isDarkStroke}">${baseLbl}</text>
+            ${areaLbl ? `<text x="115" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">${areaLbl}</text>` : ''}
+          </svg>
+        `;
+      }
+
+      // Right triangle with two legs labeled
+      if (geo.type === 'right-triangle') {
+        const legA = geo.legA || 'a';
+        const legB = geo.legB || 'b';
+        const areaLbl = geo.area || '';
+        return `
+          <svg viewBox="0 0 250 146" class="w-full max-w-[240px] mx-auto h-auto text-sky-700 dark:text-sky-300" aria-label="Hình tam giác vuông">
+            <polygon points="56,22 56,114 204,114" fill="rgba(14,165,233,0.12)" stroke="${isDarkStroke}" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="56,100 70,100 70,114" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+            <text x="48" y="72" text-anchor="end" font-size="13" font-weight="700" fill="#d97706">${legA}</text>
+            <text x="130" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="${isDarkStroke}">${legB}</text>
+            ${areaLbl ? `<text x="108" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">${areaLbl}</text>` : ''}
+          </svg>
+        `;
+      }
+
+      // Trapezoid with bottom base (a), top base (b), altitude (h)
+      if (geo.type === 'trapezoid') {
+        const topLbl = geo.top || 'b (đáy bé)';
+        const botLbl = geo.bottom || 'a (đáy lớn)';
+        const heightLbl = geo.height || 'h';
+        const midLbl = geo.mid || '';
+        return `
+          <svg viewBox="0 0 280 156" class="w-full max-w-[270px] mx-auto h-auto text-violet-700 dark:text-violet-300" aria-label="Hình thang">
+            <polygon points="74,34 198,34 244,120 34,120" fill="rgba(139,92,246,0.12)" stroke="${isDarkStroke}" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="92" y1="34" x2="92" y2="120" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4" />
+            <polyline points="92,109 103,109 103,120" fill="none" stroke="#f59e0b" stroke-width="2" />
+            <text x="136" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${topLbl}</text>
+            <text x="139" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${botLbl}</text>
+            <text x="101" y="82" font-size="12.5" font-weight="700" fill="#d97706">${heightLbl}</text>
+            ${midLbl ? `<text x="166" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">${midLbl}</text>` : ''}
+          </svg>
+        `;
+      }
+
+      // Circle showing center O, radius r OR diameter d
+      if (geo.type === 'circle') {
+        const showDiameter = geo.mode === 'diameter';
+        const label = geo.label || (showDiameter ? 'd' : 'r');
+        const circumLbl = geo.circumference || '';
+        return `
+          <svg viewBox="0 0 230 156" class="w-full max-w-[220px] mx-auto h-auto text-pink-700 dark:text-pink-300" aria-label="Hình tròn">
+            <circle cx="115" cy="74" r="52" fill="rgba(236,72,153,0.11)" stroke="${isDarkStroke}" stroke-width="2.6" />
+            <circle cx="115" cy="74" r="3.4" fill="${isDarkStroke}" />
+            <text x="115" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="${isDarkStroke}">O</text>
+            ${showDiameter
+              ? `<line x1="63" y1="74" x2="167" y2="74" stroke="#f59e0b" stroke-width="2.4" />
+                 <text x="115" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">${label}</text>`
+              : `<line x1="115" y1="74" x2="167" y2="74" stroke="#f59e0b" stroke-width="2.4" />
+                 <text x="142" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">${label}</text>`
+            }
+            ${circumLbl ? `<text x="115" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${circumLbl}</text>` : ''}
+          </svg>
+        `;
+      }
+
+      // Composite flower bed: square (4 m) + semicircle (diameter 4 m)
+      if (geo.type === 'square-semicircle') {
+        const sideLbl = geo.side || '4 m';
+        return `
+          <svg viewBox="0 0 260 156" class="w-full max-w-[250px] mx-auto h-auto text-pink-700 dark:text-pink-300" aria-label="Bồn hoa gồm hình vuông và nửa hình tròn">
+            <rect x="64" y="28" width="96" height="96" fill="rgba(236,72,153,0.12)" stroke="${isDarkStroke}" stroke-width="2.4" />
+            <path d="M 160 28 A 48 48 0 0 1 160 124 Z" fill="rgba(14,165,233,0.18)" stroke="${isDarkStroke}" stroke-width="2.4" />
+            <line x1="160" y1="28" x2="160" y2="124" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" />
+            <text x="112" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${sideLbl}</text>
+            <text x="56" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${sideLbl}</text>
+            <text x="112" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isDarkStroke}">${sideLbl}</text>
+          </svg>
+        `;
+      }
+
+      // 4 quadrilaterals for identifying a right trapezoid (A is right trapezoid)
+      if (geo.type === 'trapezoid-choices') {
+        return `
+          <svg viewBox="0 0 420 96" class="w-full max-w-[420px] mx-auto h-auto text-violet-700 dark:text-violet-300" aria-label="Các hình A, B, C, D để nhận biết hình thang vuông">
+            <!-- A: Hình thang vuông (2 góc vuông bên trái) -->
+            <text x="8" y="82" font-size="14" font-weight="800" fill="${isDarkStroke}">A.</text>
+            <polygon points="28,22 66,22 100,80 28,80" fill="rgba(139,92,246,0.14)" stroke="${isDarkStroke}" stroke-width="2.2" stroke-linejoin="round" />
+            <polyline points="28,68 40,68 40,80" fill="none" stroke="#f59e0b" stroke-width="1.8" />
+            <!-- B: Hình thang cân -->
+            <text x="122" y="82" font-size="14" font-weight="800" fill="${isDarkStroke}">B.</text>
+            <polygon points="154,26 186,26 202,80 138,80" fill="rgba(139,92,246,0.14)" stroke="${isDarkStroke}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- C: Tứ giác cạnh trên xiên -->
+            <text x="220" y="82" font-size="14" font-weight="800" fill="${isDarkStroke}">C.</text>
+            <polygon points="244,20 286,28 302,80 238,80" fill="rgba(139,92,246,0.14)" stroke="${isDarkStroke}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- D: Tứ giác cạnh trên xiên ngược -->
+            <text x="320" y="82" font-size="14" font-weight="800" fill="${isDarkStroke}">D.</text>
+            <polygon points="348,28 392,20 406,80 338,80" fill="rgba(139,92,246,0.14)" stroke="${isDarkStroke}" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    /**
+     * ============================================================================
+     * 2. TOPICS (7 DẠNG TOÁN) WITH RICH THEORY & VISUAL CHEAT-SHEETS
+     * ============================================================================
+     */
+    const TOPICS = [
+      {
+        id: 'decimal-structure',
+        shortTitle: 'Cấu tạo số thập phân',
+        title: 'Dạng 1: Cấu tạo, đọc viết & chuyển đổi số thập phân',
+        subtitle: 'Hàng và giá trị chữ số, số bằng nhau, hỗn số & phân số thập phân',
+        icon: '🔢',
+        accent: 'indigo',
+        badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300',
+        borderClass: 'border-indigo-200 dark:border-indigo-800/70 hover:border-indigo-400 dark:hover:border-indigo-500',
+        gradClass: 'from-indigo-500 to-blue-600',
+        btnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+        softBg: 'bg-indigo-50 dark:bg-indigo-950/40',
+        theoryHTML: `
+          <!-- Visual Place Value Table -->
+          <div class="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 p-4 overflow-x-auto">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">📌 Bảng hàng & giá trị chữ số (Ví dụ: 142,368)</div>
+            <table class="w-full min-w-[440px] text-center border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th colspan="3" class="py-1.5 px-2 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-200 rounded-tl-xl border border-indigo-200 dark:border-indigo-800">Phần nguyên</th>
+                  <th class="py-1.5 px-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">,</th>
+                  <th colspan="3" class="py-1.5 px-2 bg-sky-50 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 rounded-tr-xl border border-sky-200 dark:border-sky-800">Phần thập phân</th>
+                </tr>
+                <tr class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Trăm</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Chục</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Đơn vị</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-extrabold text-amber-600">,</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Phần mười<br/>${F(1,10)}</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Phần trăm<br/>${F(1,100)}</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Phần nghìn<br/>${F(1,1000)}</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="text-lg sm:text-xl font-extrabold tabular-nums">
+                  <td class="p-2 border border-slate-200 dark:border-slate-700">1</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700">4</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700">2</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 text-amber-500">,</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 text-sky-600 dark:text-sky-400">3</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-900/20">6</td>
+                  <td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 dark:text-emerald-400">8</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              → Chữ số <strong class="text-rose-600 dark:text-rose-400">6</strong> đứng thứ 2 sau dấu phẩy nên thuộc <strong>hàng phần trăm</strong> và có giá trị là ${F(6,100)}.
+            </p>
+          </div>
+
+          <!-- Core Rules Grid -->
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 p-4">
+              <div class="font-bold text-indigo-800 dark:text-indigo-200 text-sm mb-2">✍️ Cách đọc & viết số thập phân</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5 list-disc pl-4">
+                <li>Viết theo thứ tự từ trái sang phải: <strong>phần nguyên</strong> → <strong>dấu phẩy</strong> → <strong>phần thập phân</strong>.</li>
+                <li>Hàng nào đề bài <em>không nhắc đến</em> thì viết chữ số <strong>0</strong> vào hàng đó!<br/><span class="text-xs text-slate-500 dark:text-slate-400">VD: "9 đơn vị, 5 phần trăm, 4 phần nghìn" → thiếu phần mười → <strong>9,054</strong>.</span></li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/70 p-4">
+              <div class="font-bold text-emerald-800 dark:text-emerald-200 text-sm mb-2">🔁 Số thập phân bằng nhau</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5 list-disc pl-4">
+                <li>Thêm hoặc bớt chữ số <strong>0</strong> ở <strong>tận cùng bên phải</strong> phần thập phân thì giá trị <em>không đổi</em>.</li>
+                <li>VD: <strong>0,06 = 0,060 = 0,0600</strong> (nhưng KHÁC 0,60 và KHÁC 0,006!).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quick fraction to decimal cheatsheet -->
+          <div class="rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 p-4">
+            <div class="font-bold text-amber-800 dark:text-amber-300 text-sm mb-2">💡 Bảng quy đổi phân số ↔ số thập phân hay gặp</div>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-semibold">
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(1,2)} = 0,5</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(1,4)} = 0,25</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(3,4)} = 0,75</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(1,5)} = 0,2</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(3,5)} = 0,6</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800">${F(7,20)} = ${F('7×5','20×5')} = ${F(35,100)}</span>
+            </div>
+            <p class="text-xs text-amber-900/80 dark:text-amber-200/80 mt-2">
+              <strong>Phân số thập phân</strong> là phân số có mẫu số là <strong>10, 100, 1 000, ...</strong>. Đổi hỗn số: giữ nguyên phần nguyên, đổi phần phân số ra số thập phân rồi ghép lại!
+            </p>
+            <p class="text-xs text-amber-900/80 dark:text-amber-200/80 mt-1.5">
+              ⚠️ <strong>Lưu ý về hỗn số:</strong> Trong hỗn số, <strong>phần phân số luôn phải bé hơn 1</strong> (tử số &lt; mẫu số). VD: ${M(12, 5, 4)} <em>không phải</em> hỗn số vì ${F(5, 4)} &gt; 1!
+            </p>
+          </div>
+        `,
+      },
+      {
+        id: 'compare-round',
+        shortTitle: 'So sánh & Làm tròn',
+        title: 'Dạng 2: So sánh & Làm tròn số thập phân',
+        subtitle: 'Tìm số lớn nhất / bé nhất, làm tròn hàng đơn vị, phần mười, phần trăm',
+        icon: '⚖️',
+        accent: 'amber',
+        badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+        borderClass: 'border-amber-200 dark:border-amber-800/70 hover:border-amber-400 dark:hover:border-amber-500',
+        gradClass: 'from-amber-500 to-orange-500',
+        btnClass: 'bg-amber-600 hover:bg-amber-700 text-white',
+        softBg: 'bg-amber-50 dark:bg-amber-950/40',
+        theoryHTML: `
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-4">
+              <div class="font-bold text-amber-800 dark:text-amber-200 text-sm mb-2">🔍 So sánh hai số thập phân</div>
+              <ol class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5 list-decimal pl-4">
+                <li>So sánh <strong>phần nguyên</strong> trước: số nào có phần nguyên lớn hơn thì lớn hơn.</li>
+                <li>Nếu phần nguyên bằng nhau, so sánh lần lượt từng hàng sau dấu phẩy từ <strong>trái sang phải</strong> (phần mười → phần trăm → phần nghìn).</li>
+                <li>Mẹo: <strong>Thêm số 0</strong> cho bằng số chữ số phần thập phân.<br/><span class="text-xs text-slate-500 dark:text-slate-400">VD: 18,45 &lt; ? &lt; 18,50 → dễ thấy <strong>18,48</strong> nằm giữa!</span></li>
+              </ol>
+            </div>
+            <div class="rounded-2xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 p-4">
+              <div class="font-bold text-orange-800 dark:text-orange-200 text-sm mb-2">🎯 Quy tắc làm tròn số</div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 mb-2">Xác định <strong>hàng cần làm tròn</strong>, rồi nhìn vào chữ số đứng <strong>ngay bên phải</strong> nó:</p>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-2 rounded-xl border border-orange-200 dark:border-orange-800/70">
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs shrink-0">0, 1, 2, 3, 4</span>
+                  <span><strong>Giữ nguyên</strong> chữ số hàng làm tròn.</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-2 rounded-xl border border-orange-200 dark:border-orange-800/70">
+                  <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white font-bold text-xs shrink-0">5, 6, 7, 8, 9</span>
+                  <span><strong>Cộng thêm 1</strong> vào hàng làm tròn.</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Bỏ hết các chữ số phía sau hàng làm tròn.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-2.5">✨ Ví dụ minh họa nhanh</div>
+            <div class="grid sm:grid-cols-3 gap-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Đến hàng đơn vị</div>
+                <div class="font-bold mt-0.5">73,<span class="text-rose-500 underline">4</span>91 → <span class="text-emerald-600 dark:text-emerald-400">73</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">(4 &lt; 5 → giữ nguyên 3)</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Đến hàng phần mười</div>
+                <div class="font-bold mt-0.5">29,6<span class="text-rose-500 underline">7</span>5 → <span class="text-emerald-600 dark:text-emerald-400">29,7</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">(7 ≥ 5 → 6 thành 7)</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Đến hàng phần trăm</div>
+                <div class="font-bold mt-0.5">64,83<span class="text-rose-500 underline">7</span> → <span class="text-emerald-600 dark:text-emerald-400">64,84</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">(7 ≥ 5 → 3 thành 4)</div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+      {
+        id: 'operations',
+        shortTitle: 'Phép tính & Số dư',
+        title: 'Dạng 3: Phép tính, tính nhẩm, số dư & toán mua sắm',
+        subtitle: 'Nhân/chia 10, 100, 0,1, 0,01; đặt tính; tìm số dư & tính giá trị biểu thức',
+        icon: '➕',
+        accent: 'rose',
+        badgeClass: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300',
+        borderClass: 'border-rose-200 dark:border-rose-800/70 hover:border-rose-400 dark:hover:border-rose-500',
+        gradClass: 'from-rose-500 to-red-500',
+        btnClass: 'bg-rose-600 hover:bg-rose-700 text-white',
+        softBg: 'bg-rose-50 dark:bg-rose-950/40',
+        theoryHTML: `
+          <!-- Mental math arrow table -->
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-4">
+              <div class="font-bold text-sky-800 dark:text-sky-200 text-sm mb-2">⬅️ Dịch dấu phẩy sang TRÁI</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                <li><strong>× 0,1</strong> hoặc <strong>: 10</strong> → trái <strong>1</strong> chữ số.</li>
+                <li><strong>× 0,01</strong> hoặc <strong>: 100</strong> → trái <strong>2</strong> chữ số.</li>
+                <li><strong>× 0,001</strong> hoặc <strong>: 1 000</strong> → trái <strong>3</strong> chữ số.</li>
+              </ul>
+              <div class="mt-2.5 text-xs bg-white dark:bg-slate-800 p-2 rounded-xl border border-sky-200 dark:border-sky-800">
+                VD: <strong>24,5 × 0,01 = 0,245</strong> • <strong>64,2 : 100 = 0,642</strong>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-4">
+              <div class="font-bold text-emerald-800 dark:text-emerald-200 text-sm mb-2">➡️ Dịch dấu phẩy sang PHẢI</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                <li><strong>× 10</strong> hoặc <strong>: 0,1</strong> → phải <strong>1</strong> chữ số.</li>
+                <li><strong>× 100</strong> hoặc <strong>: 0,01</strong> → phải <strong>2</strong> chữ số.</li>
+                <li><strong>× 1 000</strong> hoặc <strong>: 0,001</strong> → phải <strong>3</strong> chữ số.</li>
+              </ul>
+              <div class="mt-2.5 text-xs bg-white dark:bg-slate-800 p-2 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                VD: <strong>5,4 : 0,01 = 540</strong> • <strong>0,45 × 1 000 = 450</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-4">
+              <div class="font-bold text-rose-800 dark:text-rose-200 text-sm mb-2">⚠️ Mẹo tìm SỐ DƯ phép chia (Rất hay nhầm!)</div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                Luôn kiểm tra lại bằng công thức:
+              </p>
+              <div class="my-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 text-center font-bold text-sm text-rose-700 dark:text-rose-300">
+                Số dư = Số bị chia − (Thương × Số chia)
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                VD: <strong>23,5 : 1,8</strong> có thương là <strong>13,05</strong>.<br/>
+                13,05 × 1,8 = 23,49 → Số dư = 23,5 − 23,49 = <strong>0,01</strong>!
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4">
+              <div class="font-bold text-slate-800 dark:text-slate-100 text-sm mb-2">📋 Lưu ý đặt tính & biểu thức</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5 list-disc pl-4">
+                <li><strong>Cộng / Trừ:</strong> đặt dấu phẩy <strong>thẳng cột</strong> nhau (thêm 0 vào bên phải nếu thiếu chữ số).</li>
+                <li><strong>Thứ tự tính:</strong> <strong>Nhân / Chia trước</strong>, Cộng / Trừ sau!</li>
+                <li><strong>Chia cho 0,2:</strong> dịch phải cả hai số rồi chia cho 2 (VD: 9,6 : 0,2 = 96 : 2 = 48).</li>
+              </ul>
+            </div>
+          </div>
+        `,
+      },
+      {
+        id: 'units',
+        shortTitle: 'Đổi đơn vị đo',
+        title: 'Dạng 4: Chuyển đổi đơn vị đo đại lượng',
+        subtitle: 'Độ dài (km, m), khối lượng (tấn, kg, g), diện tích (km², ha, m², dm², cm²) & thời gian',
+        icon: '📏',
+        accent: 'emerald',
+        badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+        borderClass: 'border-emerald-200 dark:border-emerald-800/70 hover:border-emerald-400 dark:hover:border-emerald-500',
+        gradClass: 'from-emerald-500 to-teal-600',
+        btnClass: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        softBg: 'bg-emerald-50 dark:bg-emerald-950/40',
+        theoryHTML: `
+          <!-- Area conversion ladder -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 p-4 overflow-x-auto">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">🏞️ Thang đổi đơn vị DIỆN TÍCH (Mỗi bậc cách nhau 100 lần!)</div>
+            <div class="flex items-center justify-between min-w-[460px] gap-1.5 text-center">
+              <div class="px-3 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 font-extrabold text-emerald-800 dark:text-emerald-200">km²</div>
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">×100 →<br/>← :100</div>
+              <div class="px-3 py-2 rounded-xl bg-teal-100 dark:bg-teal-900/50 font-extrabold text-teal-800 dark:text-teal-200">ha</div>
+              <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400">×10 000 →<br/>← :10 000</div>
+              <div class="px-3 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 font-extrabold text-emerald-800 dark:text-emerald-200">m²</div>
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">×100 →<br/>← :100</div>
+              <div class="px-3 py-2 rounded-xl bg-teal-100 dark:bg-teal-900/50 font-extrabold text-teal-800 dark:text-teal-200">dm²</div>
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">×100 →<br/>← :100</div>
+              <div class="px-3 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 font-extrabold text-emerald-800 dark:text-emerald-200">cm²</div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2 mt-3 text-xs sm:text-sm">
+              <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-3 py-2 rounded-xl">
+                ⚡ Nhớ kỹ: <strong>1 ha = 10 000 m²</strong> (4 chữ số 0!) → 350 m² = <strong>0,035 ha</strong>, còn 75 m² = <strong>0,0075 ha</strong>.
+              </div>
+              <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-2 rounded-xl">
+                ⚡ Nhớ kỹ: <strong>1 km² = 100 ha = 1 000 000 m²</strong> • <strong>1 m² = 10 000 cm²</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Other units grid -->
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="rounded-2xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-3.5">
+              <div class="font-bold text-sky-800 dark:text-sky-200 mb-1.5">📏 Độ dài</div>
+              <div><strong>1 km = 1 000 m</strong></div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">VD: 35 m = ${F(35,1000)} km = 0,035 km</div>
+            </div>
+            <div class="rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-3.5">
+              <div class="font-bold text-rose-800 dark:text-rose-200 mb-1.5">⚖️ Khối lượng & Dung tích</div>
+              <div><strong>1 tấn = 10 tạ = 1 000 kg</strong></div>
+              <div><strong>1 tạ = 100 kg • 1 kg = 1 000 g</strong></div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">1 l = 1 000 ml • VD: 60 g = 0,06 kg</div>
+            </div>
+            <div class="rounded-2xl bg-violet-50/80 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800 p-3.5">
+              <div class="font-bold text-violet-800 dark:text-violet-200 mb-1.5">⏱️ Thời gian</div>
+              <div><strong>1 phút = 60 giây</strong></div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">VD: ${F(7,12)} phút = ${F(7,12)} × 60 = 35 giây</div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 rounded-2xl px-4 py-2.5">
+            💡 <strong>Nhớ thêm:</strong> <strong>1 héc-ta (ha)</strong> là diện tích hình vuông có cạnh dài <strong>100 m</strong> (100 × 100 = 10 000 m²). Khi so sánh số đo khác đơn vị, luôn đổi về <strong>cùng 1 đơn vị nhỏ hơn</strong> trước!
+          </p>
+        `,
+      },
+      {
+        id: 'triangle',
+        shortTitle: 'Hình tam giác',
+        title: 'Dạng 5: Diện tích & bài toán ngược hình tam giác',
+        subtitle: 'Tam giác thường, tam giác vuông, tìm đáy hoặc chiều cao khi biết diện tích',
+        icon: '📐',
+        accent: 'sky',
+        badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+        borderClass: 'border-sky-200 dark:border-sky-800/70 hover:border-sky-400 dark:hover:border-sky-500',
+        gradClass: 'from-sky-500 to-cyan-600',
+        btnClass: 'bg-sky-600 hover:bg-sky-700 text-white',
+        softBg: 'bg-sky-50 dark:bg-sky-950/40',
+        theoryHTML: `
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div class="rounded-2xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-4 text-center">
+              <div class="text-xs font-bold uppercase text-sky-700 dark:text-sky-300 mb-1">Tam giác thường</div>
+              ${renderGeoSVG({ type: 'triangle', base: 'a (đáy)', height: 'h (cao)' })}
+            </div>
+            <div class="rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 p-4 text-center">
+              <div class="text-xs font-bold uppercase text-cyan-700 dark:text-cyan-300 mb-1">Tam giác vuông</div>
+              ${renderGeoSVG({ type: 'right-triangle', legA: 'a', legB: 'b' })}
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 p-4 space-y-2">
+              <div class="font-bold text-sky-800 dark:text-sky-200">✅ Công thức tính diện tích</div>
+              <div class="px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/50 font-extrabold text-sky-800 dark:text-sky-200 text-center">
+                S = ${F('a × h', 2)} &nbsp;hoặc&nbsp; S = a × h : 2
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                Với <strong>tam giác vuông</strong>: diện tích bằng tích hai <strong>cạnh góc vuông</strong> chia 2!
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 p-4 space-y-2">
+              <div class="font-bold text-amber-800 dark:text-amber-300">🔄 Công thức ngược (Đừng quên × 2!)</div>
+              <div class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 font-extrabold text-amber-800 dark:text-amber-200 text-center space-y-1">
+                <div>Đáy: a = (S × 2) : h</div>
+                <div>Chiều cao: h = (S × 2) : a</div>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                ⚠️ Nhớ kiểm tra đơn vị: Diện tích luôn có dấu <strong>²</strong> (cm², m²...), đáy/cao là cm, m!
+              </p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/35 border border-cyan-200 dark:border-cyan-800 px-4 py-2.5 text-xs sm:text-sm text-cyan-900 dark:text-cyan-200">
+            📌 <strong>Phân loại góc & Toán tổng – hiệu:</strong> Tam giác có 1 góc <strong>90°</strong> là <strong>tam giác vuông</strong>. Nếu biết tổng và hiệu của đáy, chiều cao: <em>Số lớn = (Tổng + Hiệu) : 2</em>; <em>Số bé = Tổng − Số lớn</em>.
+          </div>
+        `,
+      },
+      {
+        id: 'circle',
+        shortTitle: 'Hình tròn',
+        title: 'Dạng 7: Chu vi, diện tích & tìm bán kính hình tròn',
+        subtitle: 'Phân biệt r và d, tính C, S và bài toán ngược biết chu vi tìm bán kính/diện tích',
+        icon: '⭕',
+        accent: 'pink',
+        badgeClass: 'bg-pink-100 text-pink-700 dark:bg-pink-900/50 dark:text-pink-300',
+        borderClass: 'border-pink-200 dark:border-pink-800/70 hover:border-pink-400 dark:hover:border-pink-500',
+        gradClass: 'from-pink-500 to-fuchsia-600',
+        btnClass: 'bg-pink-600 hover:bg-pink-700 text-white',
+        softBg: 'bg-pink-50 dark:bg-pink-950/40',
+        theoryHTML: `
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div class="rounded-2xl bg-pink-50/70 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-800 p-4 text-center">
+              <div class="text-xs font-bold uppercase text-pink-700 dark:text-pink-300 mb-1">Bán kính (r)</div>
+              ${renderGeoSVG({ type: 'circle', mode: 'radius', label: 'r' })}
+            </div>
+            <div class="rounded-2xl bg-fuchsia-50/70 dark:bg-fuchsia-950/40 border border-fuchsia-200 dark:border-fuchsia-800 p-4 text-center">
+              <div class="text-xs font-bold uppercase text-fuchsia-700 dark:text-fuchsia-300 mb-1">Đường kính (d = r × 2)</div>
+              ${renderGeoSVG({ type: 'circle', mode: 'diameter', label: 'd' })}
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-pink-800 p-3.5 text-center">
+              <div class="font-bold text-pink-700 dark:text-pink-300 mb-1">Chu vi (C)</div>
+              <div class="font-extrabold">C = d × 3,14</div>
+              <div class="font-extrabold text-pink-600 dark:text-pink-400">C = r × 2 × 3,14</div>
+              <div class="text-[11px] text-slate-500 mt-1">Đơn vị: cm, m, dm...</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-fuchsia-200 dark:border-fuchsia-800 p-3.5 text-center">
+              <div class="font-bold text-fuchsia-700 dark:text-fuchsia-300 mb-1">Diện tích (S)</div>
+              <div class="font-extrabold text-fuchsia-600 dark:text-fuchsia-400">S = r × r × 3,14</div>
+              <div class="text-[11px] text-slate-500 mt-1.5">Cho <strong>d</strong> → phải tính<br/><strong>r = d : 2</strong> trước!</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3.5 text-center">
+              <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">Biết chu vi C</div>
+              <div class="font-extrabold">d = C : 3,14</div>
+              <div class="font-extrabold text-amber-700 dark:text-amber-300">r = C : 3,14 : 2</div>
+              <div class="text-[11px] text-slate-500 mt-1">Rồi mới tính S nếu hỏi!</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 px-4 py-2.5 text-xs sm:text-sm text-rose-800 dark:text-rose-200">
+            ⚠️ <strong>Cẩn thận bẫy đơn vị:</strong> Đáy lớn, đáy bé và chiều cao phải <strong>cùng đơn vị đo</strong> trước khi cộng và nhân! (VD: 1,4 dm = 14 cm).<br/>
+            📐 <strong>Hình thang vuông</strong> là hình thang có <strong>một cạnh bên vuông góc với hai đáy</strong> (tạo thành 2 góc vuông).
+          </div>
+        `,
+      },
+    ];
+
+    // Map topics by ID for O(1) lookup
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+
+    /**
+     * List of the 13 unique exam papers extracted from user's attached images
+     * (Đề số 4 had a duplicate photo; Đề 5, 6, 7 each have two distinct variants)
+     */
+    const EXAMS = [
+      { id: 'de-2', name: 'Đề số 2', note: 'Gồm cả câu Tự luận (Bài 7, 8, 9)' },
+      { id: 'de-3-kntt', name: 'Đề số 03 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-4', name: 'Đề số 4', note: 'Ôn tập Toán lớp 5 (có mức M1–M3)' },
+      { id: 'de-5-kntt', name: 'Đề số 05 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-5-on', name: 'Đề số 5 (Ôn tập)', note: 'Gồm cả câu điền & toán mua sắm' },
+      { id: 'de-6', name: 'Đề số 06 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-6-on', name: 'Đề số 6 (Ôn tập)', note: 'Điền khuyết, Đúng/Sai & nhận biết hình' },
+      { id: 'de-7', name: 'Đề số 07 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-7-on', name: 'Đề số 7 (Ôn tập)', note: 'Đầy đủ TN & Tự luận (27 câu hỏi)' },
+      { id: 'de-8', name: 'Đề số 08 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-9', name: 'Đề số 09 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-10', name: 'Đề số 10 (KNTT)', note: 'Đề kiểm tra cuối HK I - sách KNTT' },
+      { id: 'de-2026', name: 'Đề kiểm tra 2026–2027', note: 'Gồm cả TN & Tự luận (đổi đơn vị, đặt tính)' },
+    ];
+
+    /**
+     * ============================================================================
+     * 3. COMPLETE QUESTION BANK — ALL 83 VERIFIED QUESTIONS FROM 9 EXAMS
+     * ============================================================================
+     * answer: index 0 = A, 1 = B, 2 = C, 3 = D
+     */
+    const QUESTIONS = [
+      // ---------------------- DẠNG 1: CẤU TẠO SỐ THẬP PHÂN (16 câu) ----------------------
+      {
+        id: 'd4-1a', topic: 'decimal-structure', exam: 'de-4', source: 'Đề 4 • Câu 1a', tag: 'M1',
+        text: 'Số thập phân gồm “ba mươi lăm đơn vị, bảy phần trăm” được viết là:',
+        options: ['35,7', '35,07', '35,007', '305,7'],
+        answer: 1,
+        explanation: 'Phần nguyên là <strong>35</strong>. Phần thập phân có <strong>0 phần mười</strong> và <strong>7 phần trăm</strong> → viết là <strong>35,07</strong>.',
+        tip: 'Hàng phần mười không nhắc đến nên phải điền chữ số 0!'
+      },
+      {
+        id: 'd4-1b', topic: 'decimal-structure', exam: 'de-4', source: 'Đề 4 • Câu 1b', tag: 'M1',
+        text: 'Chữ số 6 trong số thập phân <strong>142,368</strong> thuộc hàng nào?',
+        options: ['Hàng chục', 'Hàng phần mười', 'Hàng phần trăm', 'Hàng phần nghìn'],
+        answer: 2,
+        explanation: 'Sau dấu phẩy lần lượt là: <strong>3</strong> (phần mười), <strong>6</strong> (phần trăm), <strong>8</strong> (phần nghìn). Vậy chữ số 6 thuộc <strong>hàng phần trăm</strong>.'
+      },
+      {
+        id: 'd4-1d', topic: 'decimal-structure', exam: 'de-4', source: 'Đề 4 • Câu 1d', tag: 'M1',
+        text: 'Số nào dưới đây bằng <strong>0,06</strong>?',
+        options: ['0,60', '0,600', '0,060', '6,00'],
+        answer: 2,
+        explanation: 'Thêm một chữ số 0 vào bên phải phần thập phân của 0,06 ta được <strong>0,060</strong> mà giá trị không thay đổi.',
+        tip: 'Cẩn thận đừng nhầm 0,06 với 0,60 (0,60 lớn gấp 10 lần 0,06!).'
+      },
+      {
+        id: 'd2-1', topic: 'decimal-structure', exam: 'de-2', source: 'Đề 2 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Số thập phân gồm <strong>ba mươi hai đơn vị, bảy phần mười, năm phần nghìn</strong> được viết là:',
+        options: ['32,75', '32,705', '32,075', '32,507'],
+        answer: 1,
+        explanation: 'Phần nguyên: 32. Phần thập phân: 7 phần mười, <strong>0 phần trăm</strong>, 5 phần nghìn → <strong>32,705</strong>.'
+      },
+      {
+        id: 'd2-2', topic: 'decimal-structure', exam: 'de-2', source: 'Đề 2 • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Chữ số 6 trong số thập phân <strong>148,269</strong> có giá trị là:',
+        options: ['6', F(6, 10), F(6, 100), F(6, 1000)],
+        answer: 2,
+        explanation: 'Chữ số 6 đứng thứ hai sau dấu phẩy (hàng phần trăm), nên có giá trị là ' + F(6, 100) + '.'
+      },
+      {
+        id: 'd5k-1', topic: 'decimal-structure', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Số thập phân gồm <strong>năm mươi đơn vị, ba phần trăm</strong> viết là:',
+        options: ['50,3', '50,03', '50,003', '5,03'],
+        answer: 1,
+        explanation: 'Phần nguyên là 50. Phần thập phân gồm 0 phần mười, 3 phần trăm → viết là <strong>50,03</strong>.'
+      },
+      {
+        id: 'd5o-1a', topic: 'decimal-structure', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 1a', tag: 'Điền khuyết → TN',
+        text: 'Số thập phân <strong>201,75</strong> đọc là:',
+        options: [
+          'Hai trăm lẻ một phẩy bảy năm',
+          'Hai trăm linh một phẩy bảy mươi lăm',
+          'Hai mươi một phẩy bảy mươi lăm',
+          'Hai trăm một phẩy bảy trăm linh năm'
+        ],
+        answer: 1,
+        explanation: 'Đọc phần nguyên “hai trăm linh một”, dấu “phẩy”, rồi phần thập phân “bảy mươi lăm” → <strong>Hai trăm linh một phẩy bảy mươi lăm</strong>.'
+      },
+      {
+        id: 'd5o-1b', topic: 'decimal-structure', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 1b', tag: 'Điền khuyết → TN',
+        text: 'Số thập phân gồm <strong>8 đơn vị, bảy phần trăm</strong> viết là:',
+        options: ['8,7', '8,07', '8,007', '80,7'],
+        answer: 1,
+        explanation: 'Phần nguyên là 8, hàng phần mười không có nên viết 0, hàng phần trăm là 7 → <strong>8,07</strong>.'
+      },
+      {
+        id: 'd5o-6', topic: 'decimal-structure', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Chữ số <strong>8</strong> trong số thập phân nào dưới đây ở <strong>hàng phần trăm</strong>?',
+        options: ['38,025', '30,812', '32,081', '12,308'],
+        answer: 2,
+        explanation: '• 38,025: hàng đơn vị<br/>• 30,812: hàng phần mười<br/>• <strong>32,081: hàng phần trăm</strong><br/>• 12,308: hàng phần nghìn'
+      },
+      {
+        id: 'd6-1', topic: 'decimal-structure', exam: 'de-6', source: 'Đề 06 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Giá trị của chữ số <strong>9</strong> trong số <strong>103,094</strong> là:',
+        options: ['9', F(9, 10), F(9, 100), F(9, 1000)],
+        answer: 2,
+        explanation: 'Trong 103,094: chữ số 0 ở hàng phần mười, chữ số <strong>9</strong> ở hàng phần trăm → giá trị là ' + F(9, 100) + '.'
+      },
+      {
+        id: 'd6-2', topic: 'decimal-structure', exam: 'de-6', source: 'Đề 06 • Câu 2', tag: 'Trắc nghiệm',
+        text: `Hỗn số ${M(12, 3, 5)} viết dưới dạng số thập phân là:`,
+        options: ['12,3', '12,6', '12,35', '12,06'],
+        answer: 1,
+        explanation: `Đổi ${F(3, 5)} = ${F('3 × 2', '5 × 2')} = ${F(6, 10)} = 0,6. Vậy ${M(12, 3, 5)} = 12 + 0,6 = <strong>12,6</strong>.`
+      },
+      {
+        id: 'd7-1', topic: 'decimal-structure', exam: 'de-7', source: 'Đề 07 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Số thập phân gồm <strong>không đơn vị, bảy phần mười và hai phần nghìn</strong> viết là:',
+        options: ['0,72', '0,702', '0,072', '7,002'],
+        answer: 1,
+        explanation: 'Phần nguyên: 0. Phần thập phân: 7 phần mười, <strong>0 phần trăm</strong>, 2 phần nghìn → <strong>0,702</strong>.'
+      },
+      {
+        id: 'd8-1', topic: 'decimal-structure', exam: 'de-8', source: 'Đề 08 • Câu 1', tag: 'Trắc nghiệm',
+        text: `Phân số ${F(7, 20)} viết dưới dạng phân số thập phân là:`,
+        options: [F(35, 10), F(35, 100), F(70, 100), F(14, 100)],
+        answer: 1,
+        explanation: `Nhân cả tử và mẫu với 5 để được mẫu 100:<br/>${F(7, 20)} = ${F('7 × 5', '20 × 5')} = <strong>${F(35, 100)}</strong>.`
+      },
+      {
+        id: 'd9-1', topic: 'decimal-structure', exam: 'de-9', source: 'Đề 09 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Số thập phân gồm <strong>tám mươi sáu đơn vị, bốn phần mười và bảy phần trăm</strong> là:',
+        options: ['86,47', '86,047', '86,407', '8,647'],
+        answer: 0,
+        explanation: 'Phần nguyên: 86. Phần thập phân: 4 phần mười, 7 phần trăm → <strong>86,47</strong>.'
+      },
+      {
+        id: 'd10-1', topic: 'decimal-structure', exam: 'de-10', source: 'Đề 10 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Số thập phân gồm <strong>chín đơn vị, năm phần trăm và bốn phần nghìn</strong> được viết là:',
+        options: ['9,54', '9,054', '9,504', '90,54'],
+        answer: 1,
+        explanation: 'Phần nguyên: 9. Hàng phần mười không có nên viết 0; phần trăm: 5; phần nghìn: 4 → <strong>9,054</strong>.'
+      },
+      {
+        id: 'd10-8', topic: 'decimal-structure', exam: 'de-10', source: 'Đề 10 • Câu 8', tag: 'Trắc nghiệm',
+        text: `Hỗn số ${M(4, 3, 4)} viết dưới dạng số thập phân là:`,
+        options: ['4,34', '4,75', '4,25', '4,3'],
+        answer: 1,
+        explanation: `Đổi ${F(3, 4)} = ${F('3 × 25', '4 × 25')} = ${F(75, 100)} = 0,75. Vậy ${M(4, 3, 4)} = <strong>4,75</strong>.`
+      },
+
+      // ---------------------- DẠNG 2: SO SÁNH & LÀM TRÒN (11 câu) ----------------------
+      {
+        id: 'd4-1c', topic: 'compare-round', exam: 'de-4', source: 'Đề 4 • Câu 1c', tag: 'M1',
+        text: 'Làm tròn số <strong>467,329</strong> đến <strong>hàng phần trăm</strong> ta được:',
+        options: ['500', '467,33', '467,3', '470'],
+        answer: 1,
+        explanation: 'Chữ số hàng phần trăm là 2; chữ số ngay bên phải (hàng phần nghìn) là <strong>9 ≥ 5</strong> nên cộng thêm 1 vào 2 thành 3 → <strong>467,33</strong>.'
+      },
+      {
+        id: 'd4-2', topic: 'compare-round', exam: 'de-4', source: 'Đề 4 • Câu 2', tag: 'M1',
+        text: 'Làm tròn số thập phân <strong>48,746</strong> đến <strong>hàng phần mười</strong> ta được số:',
+        options: ['48,7', '48,8', '49,0', '48,75'],
+        answer: 0,
+        explanation: 'Chữ số hàng phần mười là 7; chữ số ngay bên phải (hàng phần trăm) là <strong>4 &lt; 5</strong> nên giữ nguyên 7 → <strong>48,7</strong>.',
+        tip: 'Chỉ nhìn chữ số NGAY bên phải (4), KHÔNG làm tròn dây chuyền từ chữ số 6!'
+      },
+      {
+        id: 'd2-3', topic: 'compare-round', exam: 'de-2', source: 'Đề 2 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số thập phân <strong>45,638</strong> đến <strong>hàng phần mười</strong> ta được số:',
+        options: ['45,6', '45,7', '45,64', '46'],
+        answer: 0,
+        explanation: 'Chữ số hàng phần trăm là <strong>3 &lt; 5</strong> nên giữ nguyên chữ số 6 ở hàng phần mười → <strong>45,6</strong>.'
+      },
+      {
+        id: 'd5k-8', topic: 'compare-round', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 8', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số <strong>124,782</strong> đến <strong>hàng phần trăm</strong> ta được:',
+        options: ['124,8', '124,78', '124,79', '125'],
+        answer: 1,
+        explanation: 'Chữ số hàng phần trăm là 8; chữ số ngay bên phải (hàng phần nghìn) là <strong>2 &lt; 5</strong> nên giữ nguyên 8 → <strong>124,78</strong>.'
+      },
+      {
+        id: 'd5o-3', topic: 'compare-round', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Số <strong>lớn nhất</strong> trong các số <strong>6,987; 6,897; 6,978; 6,879</strong> là:',
+        options: ['6,978', '6,987', '6,897', '6,879'],
+        answer: 1,
+        explanation: 'Phần nguyên đều là 6. So sánh hàng phần mười: <strong>6,987</strong> và <strong>6,978</strong> (9 &gt; 8). So sánh hàng phần trăm: <strong>8 &gt; 7</strong> nên <strong>6,987</strong> lớn nhất.'
+      },
+      {
+        id: 'd6-8', topic: 'compare-round', exam: 'de-6', source: 'Đề 06 • Câu 8', tag: 'Trắc nghiệm',
+        text: 'Số thập phân <strong>bé nhất</strong> trong các số: <strong>9,08; 9,1; 9,009; 9,089</strong> là:',
+        options: ['9,08', '9,1', '9,009', '9,089'],
+        answer: 2,
+        explanation: 'Viết cho bằng chữ số sau dấu phẩy: 9,080; 9,100; <strong>9,009</strong>; 9,089. Hàng phần mười bé nhất là 0; so sánh hàng phần trăm: <strong>0 &lt; 8</strong> nên <strong>9,009</strong> bé nhất.'
+      },
+      {
+        id: 'd7-3', topic: 'compare-round', exam: 'de-7', source: 'Đề 07 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số <strong>73,491</strong> đến <strong>hàng đơn vị</strong> ta được:',
+        options: ['73', '74', '73,5', '70'],
+        answer: 0,
+        explanation: 'Chữ số hàng đơn vị là 3; chữ số ngay bên phải (hàng phần mười) là <strong>4 &lt; 5</strong> nên giữ nguyên 73 → <strong>73</strong>.',
+        tip: 'Không làm tròn 9 → 4 thành 5 rồi lại thành 74 nhé! Chỉ nhìn trực tiếp số 4.'
+      },
+      {
+        id: 'd8-2', topic: 'compare-round', exam: 'de-8', source: 'Đề 08 • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số thập phân nào <strong>lớn hơn 18,45</strong> nhưng <strong>bé hơn 18,5</strong>?',
+        options: ['18,42', '18,48', '18,51', '18,45'],
+        answer: 1,
+        explanation: 'Viết 18,5 = <strong>18,50</strong>. Ta có 18,45 &lt; <strong>18,48</strong> &lt; 18,50 nên chọn <strong>18,48</strong>.'
+      },
+      {
+        id: 'd9-3', topic: 'compare-round', exam: 'de-9', source: 'Đề 09 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số <strong>29,675</strong> đến <strong>hàng phần mười</strong> ta được:',
+        options: ['29,6', '29,7', '30', '29,68'],
+        answer: 1,
+        explanation: 'Chữ số hàng phần trăm là <strong>7 ≥ 5</strong> nên tăng chữ số hàng phần mười (6) thêm 1 thành 7 → <strong>29,7</strong>.'
+      },
+      {
+        id: 'd9-8', topic: 'compare-round', exam: 'de-9', source: 'Đề 09 • Câu 8', tag: 'Trắc nghiệm',
+        text: '<strong>Số tự nhiên y lớn nhất</strong> thỏa mãn <strong>y &lt; 19,85</strong> là:',
+        options: ['18', '19', '20', '19,8'],
+        answer: 1,
+        explanation: 'Các số tự nhiên bé hơn 19,85 là 0; 1; 2; ...; 18; <strong>19</strong>. (19,8 không phải số tự nhiên!). Vậy số tự nhiên lớn nhất là <strong>19</strong>.'
+      },
+      {
+        id: 'd10-3', topic: 'compare-round', exam: 'de-10', source: 'Đề 10 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số <strong>64,837</strong> đến <strong>hàng phần trăm</strong> ta được:',
+        options: ['64,8', '64,83', '64,84', '65'],
+        answer: 2,
+        explanation: 'Chữ số hàng phần nghìn là <strong>7 ≥ 5</strong> nên tăng chữ số hàng phần trăm (3) thêm 1 thành 4 → <strong>64,84</strong>.'
+      },
+
+      // ---------------------- DẠNG 3: PHÉP TÍNH, SỐ DƯ & TOÁN MUA SẮM (20 câu) ----------------------
+      {
+        id: 'd4-3', topic: 'operations', exam: 'de-4', source: 'Đề 4 • Câu 3', tag: 'M2',
+        text: 'Kết quả của phép tính <strong>24,5 × 0,01</strong> là:',
+        options: ['2450', '2,45', '0,245', '0,0245'],
+        answer: 2,
+        explanation: 'Nhân với 0,01 ta dịch dấu phẩy sang <strong>trái 2 chữ số</strong>: 24,5 → <strong>0,245</strong>.'
+      },
+      {
+        id: 'd4-8', topic: 'operations', exam: 'de-4', source: 'Đề 4 • Câu 8', tag: 'M3',
+        text: 'Khi chia <strong>23,5 cho 1,8</strong> mà lấy thương có <strong>hai chữ số ở phần thập phân</strong> thì <strong>số dư</strong> của phép chia đó là:',
+        options: ['0,01', '0,1', '0,001', '1'],
+        answer: 0,
+        explanation: 'Thực hiện phép chia: 23,5 : 1,8 = <strong>13,05</strong> (lấy đến hàng phần trăm).<br/>Kiểm tra: 13,05 × 1,8 = <strong>23,49</strong>.<br/>Số dư = 23,5 − 23,49 = <strong>0,01</strong>.',
+        tip: 'Mẹo thử lại cực nhanh: luôn lấy Số bị chia − (Thương × Số chia)!'
+      },
+      {
+        id: 'd2-4', topic: 'operations', exam: 'de-2', source: 'Đề 2 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép chia <strong>12,6 : 0,01</strong> là:',
+        options: ['0,126', '1,26', '126', '1 260'],
+        answer: 3,
+        explanation: 'Chia cho 0,01 bằng nhân với 100 (dịch dấu phẩy sang <strong>phải 2 chữ số</strong>): 12,6 → <strong>1 260</strong>.'
+      },
+      {
+        id: 'd2-7a', topic: 'operations', exam: 'de-2', source: 'Đề 2 • Câu 7a', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>38,46 + 15,7</strong> = ?',
+        options: ['43,16', '53,16', '54,16', '40,03'],
+        answer: 2,
+        explanation: 'Đặt dấu phẩy thẳng cột: 38,46 + 15,70:<br/>• 6 + 0 = 6<br/>• 4 + 7 = 11 (viết 1 nhớ 1)<br/>• 8 + 5 + 1 = 14 (viết 4 nhớ 1)<br/>• 3 + 1 + 1 = 5 → <strong>54,16</strong>.'
+      },
+      {
+        id: 'd2-7b', topic: 'operations', exam: 'de-2', source: 'Đề 2 • Câu 7b', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>92,5 − 47,68</strong> = ?',
+        options: ['44,82', '45,18', '44,92', '45,82'],
+        answer: 0,
+        explanation: 'Viết 92,5 = 92,50 rồi trừ thẳng cột: 92,50 − 47,68 = <strong>44,82</strong>.<br/>(Thử lại: 44,82 + 47,68 = 92,50 ✓).'
+      },
+      {
+        id: 'd2-7c', topic: 'operations', exam: 'de-2', source: 'Đề 2 • Câu 7c', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>4,25 × 3,6</strong> = ?',
+        options: ['1,53', '15,3', '15,6', '153'],
+        answer: 1,
+        explanation: 'Nhân như số tự nhiên: 425 × 36 = 15 300.<br/>Đếm phần thập phân có 2 + 1 = 3 chữ số → 15,300 = <strong>15,3</strong>.'
+      },
+      {
+        id: 'd2-7d', topic: 'operations', exam: 'de-2', source: 'Đề 2 • Câu 7d', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>21,35 : 7</strong> = ?',
+        options: ['3,5', '3,05', '30,5', '0,305'],
+        answer: 1,
+        explanation: '• 21 : 7 = 3, viết dấu phẩy.<br/>• Hạ 3: 3 chia 7 được <strong>0</strong> (nhớ viết số 0!).<br/>• Hạ 5 được 35: 35 : 7 = 5.<br/>Vậy 21,35 : 7 = <strong>3,05</strong>.'
+      },
+      {
+        id: 'd5k-3', topic: 'operations', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép nhân <strong>0,45 × 1 000</strong> là:',
+        options: ['4,5', '45', '450', '4 500'],
+        answer: 2,
+        explanation: 'Nhân với 1 000 ta dịch dấu phẩy sang <strong>phải 3 chữ số</strong> (thêm một chữ số 0): 0,45 → <strong>450</strong>.'
+      },
+      {
+        id: 'd5k-7', topic: 'operations', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Phép chia <strong>17 : 4</strong> có thương viết dưới dạng số thập phân là:',
+        options: ['4,2', '4,25', '4,5', '4,05'],
+        answer: 1,
+        explanation: '17 : 4 = 4 dư 1. Viết thêm dấu phẩy và 0: 10 : 4 = 2 dư 2; 20 : 4 = 5 → <strong>4,25</strong>.'
+      },
+      {
+        id: 'd5o-2', topic: 'operations', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Cho <strong>12,18 × 0,01 = ........</strong> Số thích hợp điền vào dấu chấm là:',
+        options: ['0,1218', '0,1208', '0,01218', '0,001218'],
+        answer: 0,
+        explanation: 'Nhân với 0,01 ta dịch dấu phẩy sang <strong>trái 2 chữ số</strong>: 12,18 → <strong>0,1218</strong>.'
+      },
+      {
+        id: 'd5o-5', topic: 'operations', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép tính <strong>2,5 × 3,7 − 0,75</strong> là:',
+        options: ['5,08', '8,05', '5,8', '8,5'],
+        answer: 3,
+        explanation: 'Thực hiện nhân trước, trừ sau:<br/>• 2,5 × 3,7 = <strong>9,25</strong><br/>• 9,25 − 0,75 = <strong>8,5</strong>.'
+      },
+      {
+        id: 'd5o-10', topic: 'operations', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 10', tag: 'Điền khuyết → TN',
+        text: 'Mẹ đưa Mai <strong>200 000 đồng</strong> đi chợ mua thịt và rau. Giá 1 kg thịt là <strong>120 000 đồng</strong>. Mai mua <strong>0,8 kg thịt</strong> và mua <strong>2 bó rau</strong>, mỗi bó <strong>7 000 đồng</strong>. Sau khi mua thịt và rau, Mai còn lại số tiền là:',
+        options: ['80 000 đồng', '90 000 đồng', '96 000 đồng', '110 000 đồng'],
+        answer: 1,
+        explanation: '• Tiền mua thịt: 120 000 × 0,8 = <strong>96 000 đồng</strong>.<br/>• Tiền mua rau: 7 000 × 2 = <strong>14 000 đồng</strong>.<br/>• Tổng tiền đã mua: 96 000 + 14 000 = <strong>110 000 đồng</strong>.<br/>• Tiền còn lại: 200 000 − 110 000 = <strong>90 000 đồng</strong>.'
+      },
+      {
+        id: 'd6-4', topic: 'operations', exam: 'de-6', source: 'Đề 06 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Phép tính <strong>64,2 : 100</strong> có kết quả là:',
+        options: ['6,42', '0,642', '6 420', '0,0642'],
+        answer: 1,
+        explanation: 'Chia cho 100 ta dịch dấu phẩy sang <strong>trái 2 chữ số</strong>: 64,2 → <strong>0,642</strong>.'
+      },
+      {
+        id: 'd7-4', topic: 'operations', exam: 'de-7', source: 'Đề 07 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép tính <strong>9,6 : 0,2</strong> là:',
+        options: ['4,8', '48', '0,48', '1,92'],
+        answer: 1,
+        explanation: 'Bỏ dấu phẩy ở số chia bằng cách nhân cả hai số với 10:<br/>9,6 : 0,2 = 96 : 2 = <strong>48</strong>.'
+      },
+      {
+        id: 'd7-8', topic: 'operations', exam: 'de-7', source: 'Đề 07 • Câu 8', tag: 'Trắc nghiệm',
+        text: 'Tích của <strong>4,25 × 0,1</strong> bằng thương của <strong>4,25 chia cho số nào</strong>?',
+        options: ['10', '100', '0,1', '1 000'],
+        answer: 0,
+        explanation: 'Nhân một số với <strong>0,1</strong> chính bằng chia số đó cho <strong>10</strong> (đều bằng 0,425).'
+      },
+      {
+        id: 'd8-4', topic: 'operations', exam: 'de-8', source: 'Đề 08 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép tính <strong>125,4 : 100</strong> là:',
+        options: ['12,54', '1,254', '0,1254', '12 540'],
+        answer: 1,
+        explanation: 'Chia cho 100 ta dịch dấu phẩy sang <strong>trái 2 chữ số</strong>: 125,4 → <strong>1,254</strong>.'
+      },
+      {
+        id: 'd8-8', topic: 'operations', exam: 'de-8', source: 'Đề 08 • Câu 8', tag: 'Trắc nghiệm',
+        text: 'Trong phép chia <strong>25,8 : 4</strong>, nếu lấy thương đến <strong>hai chữ số ở phần thập phân</strong> thì <strong>số dư</strong> là:',
+        options: ['0', '2', '0,2', '0,02'],
+        answer: 0,
+        explanation: '25,8 : 4 = <strong>6,45</strong>.<br/>Kiểm tra: 6,45 × 4 = <strong>25,80</strong>.<br/>Vậy phép chia hết, số dư bằng <strong>0</strong>!'
+      },
+      {
+        id: 'd9-4', topic: 'operations', exam: 'de-9', source: 'Đề 09 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Kết quả của phép tính <strong>3,75 × 0,01</strong> là:',
+        options: ['375', '37,5', '0,375', '0,0375'],
+        answer: 3,
+        explanation: 'Nhân với 0,01 ta dịch dấu phẩy sang <strong>trái 2 chữ số</strong>: 3,75 → <strong>0,0375</strong>.'
+      },
+      {
+        id: 'd9-7', topic: 'operations', exam: 'de-9', source: 'Đề 09 • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Giá trị của biểu thức <strong>15,6 + 4,4 × 2,5</strong> là:',
+        options: ['50', '26,6', '22,5', '43,4'],
+        answer: 1,
+        explanation: 'Thực hiện <strong>nhân trước, cộng sau</strong>:<br/>• 4,4 × 2,5 = <strong>11</strong><br/>• 15,6 + 11 = <strong>26,6</strong>.',
+        tip: 'Bẫy: nếu cộng trước (15,6 + 4,4) × 2,5 = 50 sẽ sai thứ tự phép tính!'
+      },
+      {
+        id: 'd10-4', topic: 'operations', exam: 'de-10', source: 'Đề 10 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Phép chia <strong>5,4 : 0,01</strong> có kết quả là:',
+        options: ['54', '540', '0,54', '0,054'],
+        answer: 1,
+        explanation: 'Chia cho 0,01 bằng nhân với 100 (dịch dấu phẩy sang phải 2 chữ số): 5,4 → <strong>540</strong>.'
+      },
+
+      // ---------------------- DẠNG 4: ĐỔI ĐƠN VỊ ĐO (15 câu) ----------------------
+      {
+        id: 'd4-4', topic: 'units', exam: 'de-4', source: 'Đề 4 • Câu 4', tag: 'M1',
+        text: 'Số thích hợp điền vào chỗ chấm: <strong>4 ha 350 m² = ........ ha</strong> là:',
+        options: ['4,35', '4,035', '4,0035', '43,5'],
+        answer: 1,
+        explanation: `1 ha = 10 000 m² nên 350 m² = ${F(350, 10000)} ha = 0,035 ha.<br/>Vậy 4 ha 350 m² = <strong>4,035 ha</strong>.`
+      },
+      {
+        id: 'd2-5', topic: 'units', exam: 'de-2', source: 'Đề 2 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp điền vào chỗ chấm <strong>3 ha 450 m² = ........ ha</strong> là:',
+        options: ['3,45', '3,045', '3,0045', '34,5'],
+        answer: 1,
+        explanation: `450 m² = ${F(450, 10000)} ha = 0,045 ha.<br/>Vậy 3 ha 450 m² = <strong>3,045 ha</strong>.`
+      },
+      {
+        id: 'd2-8a', topic: 'units', exam: 'de-2', source: 'Đề 2 • Câu 8a', tag: 'Tự luận → TN',
+        text: 'Viết số thập phân thích hợp vào chỗ chấm: <strong>7 km² 8 ha = ........ km²</strong>',
+        options: ['7,8', '7,08', '7,008', '7,0008'],
+        answer: 1,
+        explanation: `1 km² = 100 ha nên 8 ha = ${F(8, 100)} km² = 0,08 km².<br/>Vậy 7 km² 8 ha = <strong>7,08 km²</strong>.`
+      },
+      {
+        id: 'd2-8b', topic: 'units', exam: 'de-2', source: 'Đề 2 • Câu 8b', tag: 'Tự luận → TN',
+        text: 'Viết số thập phân thích hợp vào chỗ chấm: <strong>5 m² 24 dm² = ........ m²</strong>',
+        options: ['5,024', '5,24', '52,4', '5,0024'],
+        answer: 1,
+        explanation: `1 m² = 100 dm² nên 24 dm² = ${F(24, 100)} m² = 0,24 m².<br/>Vậy 5 m² 24 dm² = <strong>5,24 m²</strong>.`
+      },
+      {
+        id: 'd5k-2', topic: 'units', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp điền vào chỗ chấm để <strong>7 km 35 m = ........ km</strong> là:',
+        options: ['7,35', '7,035', '73,5', '7,0035'],
+        answer: 1,
+        explanation: `1 km = 1 000 m nên 35 m = ${F(35, 1000)} km = 0,035 km.<br/>Vậy 7 km 35 m = <strong>7,035 km</strong>.`
+      },
+      {
+        id: 'd5k-4', topic: 'units', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Trong các số đo diện tích dưới đây, số đo nào <strong>lớn nhất</strong>?',
+        options: ['2,5 ha', '24 000 m²', '0,026 km²', '2 ha 450 m²'],
+        answer: 2,
+        explanation: 'Đổi tất cả về <strong>m²</strong>:<br/>• 2,5 ha = 25 000 m²<br/>• 24 000 m²<br/>• <strong>0,026 km² = 0,026 × 1 000 000 = 26 000 m²</strong><br/>• 2 ha 450 m² = 20 450 m²<br/>Vậy <strong>0,026 km²</strong> lớn nhất!'
+      },
+      {
+        id: 'd5o-4', topic: 'units', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Cho <strong>22 tấn 6 kg = ........ tấn</strong>. Số thích hợp điền vào dấu chấm là:',
+        options: ['22,06', '22,05', '22,006', '22,0006'],
+        answer: 2,
+        explanation: `1 tấn = 1 000 kg nên 6 kg = ${F(6, 1000)} tấn = 0,006 tấn.<br/>Vậy 22 tấn 6 kg = <strong>22,006 tấn</strong>.`
+      },
+      {
+        id: 'd5o-8a', topic: 'units', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 8a', tag: 'Điền khuyết → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>0,48 m² = ........ cm²</strong>',
+        options: ['48', '480', '4 800', '48 000'],
+        answer: 2,
+        explanation: '1 m² = 100 dm² = <strong>10 000 cm²</strong>.<br/>Vậy 0,48 m² = 0,48 × 10 000 = <strong>4 800 cm²</strong>.'
+      },
+      {
+        id: 'd5o-8b', topic: 'units', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 8b', tag: 'Điền khuyết → TN',
+        text: `Điền số thích hợp vào chỗ chấm: <strong>${F(7, 12)} phút = ........ giây</strong>`,
+        options: ['25 giây', '30 giây', '35 giây', '42 giây'],
+        answer: 2,
+        explanation: `1 phút = 60 giây.<br/>${F(7, 12)} phút = ${F(7, 12)} × 60 = 7 × 5 = <strong>35 giây</strong>.`
+      },
+      {
+        id: 'd6-3', topic: 'units', exam: 'de-6', source: 'Đề 06 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp viết vào chỗ chấm để <strong>8 500 m² = ........ ha</strong> là:',
+        options: ['85', '8,5', '0,85', '0,085'],
+        answer: 2,
+        explanation: '1 ha = 10 000 m². Đổi ngược lại ta chia cho 10 000:<br/>8 500 : 10 000 = <strong>0,85 ha</strong>.'
+      },
+      {
+        id: 'd7-2', topic: 'units', exam: 'de-7', source: 'Đề 07 • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp điền vào chỗ chấm để <strong>15 kg 60 g = ........ kg</strong> là:',
+        options: ['15,6', '15,06', '15,006', '1,56'],
+        answer: 1,
+        explanation: `1 kg = 1 000 g nên 60 g = ${F(60, 1000)} kg = 0,06 kg.<br/>Vậy 15 kg 60 g = <strong>15,06 kg</strong>.`
+      },
+      {
+        id: 'd8-3', topic: 'units', exam: 'de-8', source: 'Đề 08 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp viết vào chỗ chấm để <strong>3 ha 75 m² = ........ ha</strong> là:',
+        options: ['3,75', '3,075', '3,0075', '37,5'],
+        answer: 2,
+        explanation: `1 ha = 10 000 m² nên 75 m² = ${F(75, 10000)} ha = 0,0075 ha.<br/>Vậy 3 ha 75 m² = <strong>3,0075 ha</strong>.`
+      },
+      {
+        id: 'd8-7', topic: 'units', exam: 'de-8', source: 'Đề 08 • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Một vườn cây hình chữ nhật có diện tích <strong>1,5 ha</strong>. Diện tích vườn cây đó bằng bao nhiêu mét vuông?',
+        options: ['150 m²', '1 500 m²', '15 000 m²', '150 000 m²'],
+        answer: 2,
+        explanation: '1 ha = 10 000 m².<br/>Vậy 1,5 ha = 1,5 × 10 000 = <strong>15 000 m²</strong>.'
+      },
+      {
+        id: 'd9-2', topic: 'units', exam: 'de-9', source: 'Đề 09 • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp điền vào chỗ chấm để <strong>4 m² 35 cm² = ........ m²</strong> là:',
+        options: ['4,35', '4,035', '4,0035', '43,5'],
+        answer: 2,
+        explanation: `1 m² = 10 000 cm² nên 35 cm² = ${F(35, 10000)} m² = 0,0035 m².<br/>Vậy 4 m² 35 cm² = <strong>4,0035 m²</strong>.`
+      },
+      {
+        id: 'd10-2', topic: 'units', exam: 'de-10', source: 'Đề 10 • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp viết vào chỗ chấm để <strong>2 km² 8 ha = ........ km²</strong> là:',
+        options: ['2,8', '2,08', '2,008', '28'],
+        answer: 1,
+        explanation: `1 km² = 100 ha nên 8 ha = ${F(8, 100)} km² = 0,08 km².<br/>Vậy 2 km² 8 ha = <strong>2,08 km²</strong>.`
+      },
+
+      // ---------------------- DẠNG 5: HÌNH TAM GIÁC (7 câu) ----------------------
+      {
+        id: 'd4-5', topic: 'triangle', exam: 'de-4', source: 'Đề 4 • Câu 5', tag: 'M1',
+        text: 'Một hình tam giác có độ dài đáy là <strong>12 cm</strong>, chiều cao tương ứng là <strong>7,5 cm</strong>. Diện tích của hình tam giác đó là:',
+        geo: { type: 'triangle', base: '12 cm', height: '7,5 cm' },
+        options: ['90 cm²', '45 cm²', '19,5 cm²', '39 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình tam giác:<br/>S = (12 × 7,5) : 2 = 90 : 2 = <strong>45 cm²</strong>.'
+      },
+      {
+        id: 'd2-6', topic: 'triangle', exam: 'de-2', source: 'Đề 2 • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Một hình tam giác có độ dài đáy là <strong>8,5 cm</strong> và chiều cao tương ứng là <strong>4 cm</strong>. Diện tích của hình tam giác đó là:',
+        geo: { type: 'triangle', base: '8,5 cm', height: '4 cm' },
+        options: ['34 cm²', '17 cm²', '12,5 cm²', '17 cm'],
+        answer: 1,
+        explanation: 'Diện tích hình tam giác:<br/>S = (8,5 × 4) : 2 = 34 : 2 = <strong>17 cm²</strong>.',
+        tip: 'Chú ý bẫy ở đáp án D (“17 cm”) — thiếu số mũ ² của đơn vị diện tích!'
+      },
+      {
+        id: 'd5k-6', topic: 'triangle', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Một hình tam giác vuông có hai cạnh góc vuông là <strong>6 cm</strong> và <strong>8 cm</strong>. Diện tích hình tam giác vuông đó là:',
+        geo: { type: 'right-triangle', legA: '6 cm', legB: '8 cm' },
+        options: ['48 cm²', '24 cm²', '14 cm²', '28 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình tam giác vuông bằng tích hai cạnh góc vuông chia 2:<br/>S = (6 × 8) : 2 = 48 : 2 = <strong>24 cm²</strong>.'
+      },
+      {
+        id: 'd6-7', topic: 'triangle', exam: 'de-6', source: 'Đề 06 • Câu 7', tag: 'Trắc nghiệm',
+        text: `Một mảnh đất hình tam giác có đáy <strong>20 m</strong>, chiều cao bằng <strong>${F(3, 5)} độ dài đáy</strong>. Diện tích mảnh đất đó là:`,
+        geo: { type: 'triangle', base: '20 m', height: '? (3/5 đáy)' },
+        options: ['120 m²', '240 m²', '60 m²', '32 m²'],
+        answer: 0,
+        explanation: `• Chiều cao mảnh đất: 20 × ${F(3, 5)} = <strong>12 m</strong>.<br/>• Diện tích mảnh đất: (20 × 12) : 2 = 240 : 2 = <strong>120 m²</strong>.`
+      },
+      {
+        id: 'd7-5', topic: 'triangle', exam: 'de-7', source: 'Đề 07 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Một hình tam giác có diện tích <strong>36 cm²</strong>, chiều cao <strong>6 cm</strong>. Độ dài đáy tương ứng của hình tam giác là:',
+        geo: { type: 'triangle', base: '? cm', height: '6 cm', area: 'S = 36 cm²' },
+        options: ['6 cm', '12 cm', '3 cm', '18 cm'],
+        answer: 1,
+        explanation: 'Áp dụng công thức tìm đáy:<br/>a = (S × 2) : h = (36 × 2) : 6 = 72 : 6 = <strong>12 cm</strong>.'
+      },
+      {
+        id: 'd9-5', topic: 'triangle', exam: 'de-9', source: 'Đề 09 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Một hình tam giác có đáy <strong>15 cm</strong>, chiều cao <strong>12 cm</strong>. Diện tích hình tam giác đó là:',
+        geo: { type: 'triangle', base: '15 cm', height: '12 cm' },
+        options: ['180 cm²', '90 cm²', '27 cm²', '45 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình tam giác:<br/>S = (15 × 12) : 2 = 180 : 2 = <strong>90 cm²</strong>.'
+      },
+      {
+        id: 'd10-7', topic: 'triangle', exam: 'de-10', source: 'Đề 10 • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Một tam giác vuông có diện tích <strong>30 cm²</strong>, một cạnh góc vuông dài <strong>6 cm</strong>. Cạnh góc vuông còn lại dài:',
+        geo: { type: 'right-triangle', legA: '6 cm', legB: '? cm', area: 'S = 30 cm²' },
+        options: ['5 cm', '10 cm', '15 cm', '24 cm'],
+        answer: 1,
+        explanation: 'Áp dụng công thức ngược:<br/>Cạnh góc vuông còn lại = (30 × 2) : 6 = 60 : 6 = <strong>10 cm</strong>.'
+      },
+
+      // ---------------------- DẠNG 6: HÌNH THANG (6 câu) ----------------------
+      {
+        id: 'd4-7', topic: 'trapezoid', exam: 'de-4', source: 'Đề 4 • Câu 7', tag: 'M2',
+        text: 'Một hình thang có đáy lớn <strong>1,4 dm</strong>, đáy bé <strong>8 cm</strong> và chiều cao <strong>5 cm</strong>. Diện tích hình thang đó là:',
+        geo: { type: 'trapezoid', top: '8 cm', bottom: '1,4 dm = 14 cm', height: '5 cm' },
+        options: ['55 cm²', '110 cm²', '44 cm²', '27 cm²'],
+        answer: 0,
+        explanation: 'Đổi cùng đơn vị: <strong>1,4 dm = 14 cm</strong>.<br/>Diện tích hình thang:<br/>S = (14 + 8) × 5 : 2 = 22 × 5 : 2 = <strong>55 cm²</strong>.',
+        tip: 'Luôn đổi đơn vị trước khi tính: 1,4 dm → 14 cm!'
+      },
+      {
+        id: 'd2-9', topic: 'trapezoid', exam: 'de-2', source: 'Đề 2 • Câu 9', tag: 'Tự luận → TN',
+        text: `Một mảnh đất hình thang có đáy lớn <strong>24 m</strong>, đáy bé <strong>16 m</strong> và chiều cao <strong>12,5 m</strong>. Người ta dành <strong>${F(2, 5)} diện tích</strong> mảnh đất để trồng hoa, phần diện tích còn lại để trồng rau. Tính diện tích phần đất <strong>trồng rau</strong>.`,
+        geo: { type: 'trapezoid', top: '16 m', bottom: '24 m', height: '12,5 m' },
+        options: ['100 m²', '125 m²', '150 m²', '250 m²'],
+        answer: 2,
+        explanation: `• Diện tích cả mảnh đất: (24 + 16) × 12,5 : 2 = 40 × 12,5 : 2 = <strong>250 m²</strong>.<br/>• Diện tích trồng hoa: 250 × ${F(2, 5)} = <strong>100 m²</strong>.<br/>• Diện tích trồng rau: 250 − 100 = <strong>150 m²</strong>.`,
+        tip: 'Đọc kỹ câu hỏi: đề hỏi phần đất TRỒNG RAU (150 m²), không phải trồng hoa (100 m²)!'
+      },
+      {
+        id: 'd6-6', topic: 'trapezoid', exam: 'de-6', source: 'Đề 06 • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Diện tích hình thang có <strong>trung bình cộng hai đáy là 14 cm</strong> và chiều cao là <strong>7 cm</strong> là:',
+        geo: { type: 'trapezoid', top: 'b', bottom: 'a', height: '7 cm', mid: 'TBC = 14 cm' },
+        options: ['49 cm²', '98 cm²', '21 cm²', '196 cm²'],
+        answer: 1,
+        explanation: 'Khi đã biết <strong>trung bình cộng hai đáy</strong>, diện tích = TBC hai đáy × chiều cao:<br/>S = 14 × 7 = <strong>98 cm²</strong>.',
+        tip: 'Không chia 2 nữa vì trung bình cộng đã là (a + b) : 2 rồi!'
+      },
+      {
+        id: 'd7-7', topic: 'trapezoid', exam: 'de-7', source: 'Đề 07 • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Một hình thang có đáy lớn <strong>2,8 m</strong>, đáy bé <strong>1,6 m</strong>, chiều cao <strong>1,5 m</strong>. Diện tích hình thang đó là:',
+        geo: { type: 'trapezoid', top: '1,6 m', bottom: '2,8 m', height: '1,5 m' },
+        options: ['6,6 m²', '3,3 m²', '4,4 m²', '2,2 m²'],
+        answer: 1,
+        explanation: 'Tổng hai đáy: 2,8 + 1,6 = 4,4 m.<br/>Diện tích: S = 4,4 × 1,5 : 2 = 2,2 × 1,5 = <strong>3,3 m²</strong>.'
+      },
+      {
+        id: 'd8-6', topic: 'trapezoid', exam: 'de-8', source: 'Đề 08 • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Diện tích hình thang có đáy lớn <strong>20 dm</strong>, đáy bé <strong>14 dm</strong> và chiều cao <strong>10 dm</strong> là:',
+        geo: { type: 'trapezoid', top: '14 dm', bottom: '20 dm', height: '10 dm' },
+        options: ['340 dm²', '170 dm²', '140 dm²', '85 dm²'],
+        answer: 1,
+        explanation: 'Diện tích hình thang:<br/>S = (20 + 14) × 10 : 2 = 34 × 5 = <strong>170 dm²</strong>.'
+      },
+      {
+        id: 'd10-5', topic: 'trapezoid', exam: 'de-10', source: 'Đề 10 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Một hình thang có đáy lớn <strong>16 cm</strong>, đáy bé <strong>10 cm</strong>, chiều cao <strong>9 cm</strong>. Diện tích hình thang đó là:',
+        geo: { type: 'trapezoid', top: '10 cm', bottom: '16 cm', height: '9 cm' },
+        options: ['234 cm²', '117 cm²', '130 cm²', '58,5 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình thang:<br/>S = (16 + 10) × 9 : 2 = 26 × 9 : 2 = 13 × 9 = <strong>117 cm²</strong>.'
+      },
+
+      // ---------------------- DẠNG 7: HÌNH TRÒN (8 câu) ----------------------
+      {
+        id: 'd4-6', topic: 'circle', exam: 'de-4', source: 'Đề 4 • Câu 6', tag: 'M2',
+        text: '<strong>Chu vi</strong> của một hình tròn có <strong>bán kính r = 3,5 cm</strong> là:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = 3,5 cm' },
+        options: ['10,99 cm', '38,465 cm', '21,98 cm', '14 cm'],
+        answer: 2,
+        explanation: 'Chu vi hình tròn:<br/>C = r × 2 × 3,14 = 3,5 × 2 × 3,14 = 7 × 3,14 = <strong>21,98 cm</strong>.'
+      },
+      {
+        id: 'd5k-5', topic: 'circle', exam: 'de-5-kntt', source: 'Đề 05 (KNTT) • Câu 5', tag: 'Trắc nghiệm',
+        text: '<strong>Diện tích</strong> của hình tròn có <strong>đường kính d = 6 cm</strong> là:',
+        geo: { type: 'circle', mode: 'diameter', label: 'd = 6 cm' },
+        options: ['18,84 cm²', '28,26 cm²', '113,04 cm²', '9,42 cm²'],
+        answer: 1,
+        explanation: '• Bán kính: r = 6 : 2 = <strong>3 cm</strong>.<br/>• Diện tích: S = 3 × 3 × 3,14 = 9 × 3,14 = <strong>28,26 cm²</strong>.',
+        tip: 'Bẫy rất hay gặp: đáp án C (113,04 cm²) là do quên chia 2 lấy bán kính!'
+      },
+      {
+        id: 'd5o-7', topic: 'circle', exam: 'de-5-on', source: 'Đề 5 (Ôn) • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Mặt bàn ăn hình tròn có <strong>chu vi 3,768 m</strong>. Tính <strong>diện tích</strong> mặt bàn ăn đó.',
+        geo: { type: 'circle', mode: 'radius', label: 'r = ?', circumference: 'C = 3,768 m' },
+        options: ['1,1304 m²', '1,1340 m²', '45,216 m²', '4,5216 m²'],
+        answer: 0,
+        explanation: '• Đường kính: d = 3,768 : 3,14 = <strong>1,2 m</strong>.<br/>• Bán kính: r = 1,2 : 2 = <strong>0,6 m</strong>.<br/>• Diện tích: S = 0,6 × 0,6 × 3,14 = 0,36 × 3,14 = <strong>1,1304 m²</strong>.',
+        tip: 'Quan sát kỹ chữ số: đáp án đúng là 1,1304 m² (đừng nhầm với B: 1,1340 m²!).'
+      },
+      {
+        id: 'd6-5', topic: 'circle', exam: 'de-6', source: 'Đề 06 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Một hình tròn có <strong>chu vi là 31,4 cm</strong>. <strong>Bán kính</strong> của hình tròn đó là:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = ?', circumference: 'C = 31,4 cm' },
+        options: ['10 cm', '5 cm', '2,5 cm', '15,7 cm'],
+        answer: 1,
+        explanation: '• Đường kính: d = 31,4 : 3,14 = <strong>10 cm</strong>.<br/>• Bán kính: r = 10 : 2 = <strong>5 cm</strong>.'
+      },
+      {
+        id: 'd7-6', topic: 'circle', exam: 'de-7', source: 'Đề 07 • Câu 6', tag: 'Trắc nghiệm',
+        text: '<strong>Diện tích</strong> hình tròn có <strong>bán kính r = 5 cm</strong> là:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = 5 cm' },
+        options: ['31,4 cm²', '15,7 cm²', '78,5 cm²', '314 cm²'],
+        answer: 2,
+        explanation: 'Diện tích hình tròn:<br/>S = 5 × 5 × 3,14 = 25 × 3,14 = <strong>78,5 cm²</strong>.'
+      },
+      {
+        id: 'd8-5', topic: 'circle', exam: 'de-8', source: 'Đề 08 • Câu 5', tag: 'Trắc nghiệm',
+        text: '<strong>Chu vi</strong> của một hình tròn có <strong>bán kính r = 4 cm</strong> là:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = 4 cm' },
+        options: ['12,56 cm', '25,12 cm', '50,24 cm', '6,28 cm'],
+        answer: 1,
+        explanation: 'Chu vi hình tròn:<br/>C = 4 × 2 × 3,14 = 8 × 3,14 = <strong>25,12 cm</strong>.'
+      },
+      {
+        id: 'd9-6', topic: 'circle', exam: 'de-9', source: 'Đề 09 • Câu 6', tag: 'Trắc nghiệm',
+        text: '<strong>Diện tích</strong> của một hình tròn có <strong>đường kính d = 10 dm</strong> là:',
+        geo: { type: 'circle', mode: 'diameter', label: 'd = 10 dm' },
+        options: ['31,4 dm²', '78,5 dm²', '314 dm²', '15,7 dm²'],
+        answer: 1,
+        explanation: '• Bán kính: r = 10 : 2 = <strong>5 dm</strong>.<br/>• Diện tích: S = 5 × 5 × 3,14 = 25 × 3,14 = <strong>78,5 dm²</strong>.'
+      },
+      {
+        id: 'd10-6', topic: 'circle', exam: 'de-10', source: 'Đề 10 • Câu 6', tag: 'Trắc nghiệm',
+        text: '<strong>Chu vi</strong> hình tròn có <strong>bán kính r = 3,5 m</strong> là:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = 3,5 m' },
+        options: ['10,99 m', '21,98 m', '38,465 m', '43,96 m'],
+        answer: 1,
+        explanation: 'Chu vi hình tròn:<br/>C = 3,5 × 2 × 3,14 = 7 × 3,14 = <strong>21,98 m</strong>.'
+      },
+
+      // =========================================================================
+      // BỔ SUNG TỪ 4 ĐỀ MỚI (65 CÂU HỎI): ĐỀ 2026–2027, ĐỀ 03, ĐỀ 6 (ÔN), ĐỀ 7 (ÔN)
+      // =========================================================================
+
+      // --- ĐỀ KIỂM TRA CUỐI HK I 2026–2027 (14 câu) ---
+      {
+        id: 'de26-1', topic: 'decimal-structure', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 1', tag: 'Trắc nghiệm',
+        text: 'Chữ số <strong>7</strong> trong số thập phân <strong>35,472</strong> thuộc hàng nào?',
+        options: ['Hàng phần mười', 'Hàng phần trăm', 'Hàng phần nghìn', 'Hàng đơn vị'],
+        answer: 1,
+        explanation: 'Sau dấu phẩy lần lượt là: 4 (hàng phần mười), <strong>7 (hàng phần trăm)</strong>, 2 (hàng phần nghìn).'
+      },
+      {
+        id: 'de26-2', topic: 'decimal-structure', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 2', tag: 'Trắc nghiệm',
+        text: `Hỗn số ${M(4, 7, 10)} viết dưới dạng số thập phân là:`,
+        options: ['4,07', '4,7', '4,70', '47,0'],
+        answer: 1,
+        explanation: `Ta có ${F(7, 10)} = 0,7 nên ${M(4, 7, 10)} = <strong>4,7</strong>.`,
+        tip: 'Viết gọn nhất là 4,7 (bỏ chữ số 0 tận cùng ở phần thập phân của 4,70).'
+      },
+      {
+        id: 'de26-3', topic: 'compare-round', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Làm tròn số <strong>5,678</strong> đến <strong>hàng phần mười</strong> được:',
+        options: ['5,6', '5,7', '5,68', '6'],
+        answer: 1,
+        explanation: 'Chữ số hàng phần trăm là <strong>7 ≥ 5</strong> nên tăng chữ số hàng phần mười (6) thêm 1 thành 7 → <strong>5,7</strong>.'
+      },
+      {
+        id: 'de26-4', topic: 'circle', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Hình tròn có <strong>đường kính 4 cm</strong>. Chu vi hình tròn là:',
+        geo: { type: 'circle', mode: 'diameter', label: 'd = 4 cm' },
+        options: ['21,56 cm', '12,65 cm', '12,56 cm', '125,6 cm'],
+        answer: 2,
+        explanation: 'Chu vi hình tròn:<br/>C = d × 3,14 = 4 × 3,14 = <strong>12,56 cm</strong>.'
+      },
+      {
+        id: 'de26-5', topic: 'triangle', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Một hình tam giác có đáy <strong>12 cm</strong>, chiều cao <strong>6 cm</strong>. Diện tích hình tam giác là:',
+        geo: { type: 'triangle', base: '12 cm', height: '6 cm' },
+        options: ['120 cm²', '36 cm²', '18 cm²', '60 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình tam giác:<br/>S = (12 × 6) : 2 = 72 : 2 = <strong>36 cm²</strong>.'
+      },
+      {
+        id: 'de26-6', topic: 'operations', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Lớp 5A có <strong>12 học sinh nữ</strong>. Số học sinh nam <strong>gấp đôi</strong> số học sinh nữ. Lớp 5A có tất cả:',
+        options: ['24 học sinh', '36 học sinh', '12 học sinh', '42 học sinh'],
+        answer: 1,
+        explanation: '• Số học sinh nam: 12 × 2 = <strong>24 (học sinh)</strong>.<br/>• Lớp 5A có tất cả: 12 + 24 = <strong>36 (học sinh)</strong>.',
+        tip: 'Đọc kỹ câu hỏi: đề hỏi số học sinh CẢ LỚP (36), đừng vội chọn số bạn nam (24)!'
+      },
+      {
+        id: 'de26-7a', topic: 'units', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 7a', tag: 'Tự luận → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>7 m 35 cm = ........ m</strong>',
+        options: ['7,35', '7,035', '73,5', '70,35'],
+        answer: 0,
+        explanation: `1 m = 100 cm nên 35 cm = ${F(35, 100)} m = 0,35 m.<br/>Vậy 7 m 35 cm = <strong>7,35 m</strong>.`
+      },
+      {
+        id: 'de26-7b', topic: 'units', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 7b', tag: 'Tự luận → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>3 km² 15 ha = ........ ha</strong>',
+        options: ['3,15', '31,5', '315', '3 015'],
+        answer: 2,
+        explanation: '1 km² = 100 ha → 3 km² = 300 ha.<br/>Vậy 3 km² 15 ha = 300 + 15 = <strong>315 ha</strong>.'
+      },
+      {
+        id: 'de26-7c', topic: 'units', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 7c', tag: 'Tự luận → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>5,6 tạ = ........ kg</strong>',
+        options: ['56', '560', '5 600', '0,56'],
+        answer: 1,
+        explanation: '1 tạ = 100 kg.<br/>Vậy 5,6 tạ = 5,6 × 100 = <strong>560 kg</strong>.'
+      },
+      {
+        id: 'de26-7d', topic: 'units', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 7d', tag: 'Tự luận → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>2 l 450 ml = ........ ml</strong>',
+        options: ['245', '2 045', '2 450', '24 500'],
+        answer: 2,
+        explanation: '1 l = 1 000 ml → 2 l = 2 000 ml.<br/>Vậy 2 l 450 ml = 2 000 + 450 = <strong>2 450 ml</strong>.'
+      },
+      {
+        id: 'de26-8a', topic: 'operations', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 8a', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>36,48 + 27,395</strong> = ?',
+        options: ['63,775', '63,875', '64,875', '63,865'],
+        answer: 1,
+        explanation: 'Viết 36,48 = 36,480 rồi cộng thẳng cột dấu phẩy:<br/>36,480 + 27,395 = <strong>63,875</strong>.'
+      },
+      {
+        id: 'de26-8b', topic: 'operations', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 8b', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>84,56 − 39,78</strong> = ?',
+        options: ['44,78', '45,78', '44,88', '45,22'],
+        answer: 0,
+        explanation: 'Đặt dấu phẩy thẳng cột: 84,56 − 39,78 = <strong>44,78</strong>.<br/>(Thử lại: 44,78 + 39,78 = 84,56 ✓).'
+      },
+      {
+        id: 'de26-8c', topic: 'operations', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 8c', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>12,5 × 4,08</strong> = ?',
+        options: ['5,1', '50,1', '51', '510'],
+        answer: 2,
+        explanation: 'Nhân như số tự nhiên: 125 × 408 = 51 000.<br/>Đếm phần thập phân có 1 + 2 = 3 chữ số → 51,000 = <strong>51</strong>.'
+      },
+      {
+        id: 'de26-8d', topic: 'operations', exam: 'de-2026', source: 'Đề 2026–2027 • Câu 8d', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>45,36 : 1,2</strong> = ?',
+        options: ['3,78', '37,8', '38,7', '378'],
+        answer: 1,
+        explanation: 'Dịch dấu phẩy cả hai số sang phải 1 chữ số:<br/>45,36 : 1,2 = 453,6 : 12 = <strong>37,8</strong>.<br/>(Thử lại: 37,8 × 1,2 = 45,36 ✓).'
+      },
+
+      // --- ĐỀ SỐ 03 (KNTT) (8 câu) ---
+      {
+        id: 'd3k-1', topic: 'decimal-structure', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 1', tag: 'Trắc nghiệm',
+        text: `Hỗn số ${M(7, 9, 1000)} viết dưới dạng số thập phân là:`,
+        options: ['7,9', '7,09', '7,009', '7,0009'],
+        answer: 2,
+        explanation: `Đổi ${F(9, 1000)} = 0,009 (ba chữ số ở phần thập phân).<br/>Vậy ${M(7, 9, 1000)} = <strong>7,009</strong>.`
+      },
+      {
+        id: 'd3k-2', topic: 'compare-round', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 2', tag: 'Trắc nghiệm',
+        text: 'Số <strong>lớn nhất</strong> trong các số: <strong>12,48; 12,84; 12,408; 12,804</strong> là:',
+        options: ['12,48', '12,84', '12,408', '12,804'],
+        answer: 1,
+        explanation: 'Viết thêm 0 cho bằng nhau: 12,480; <strong>12,840</strong>; 12,408; 12,804.<br/>Hàng phần mười lớn nhất là 8; so sánh hàng phần trăm: 4 &gt; 0 → <strong>12,84</strong> lớn nhất.'
+      },
+      {
+        id: 'd3k-3', topic: 'units', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 3', tag: 'Trắc nghiệm',
+        text: 'Số thích hợp điền vào chỗ chấm để <strong>5 m² 8 dm² = ........ m²</strong> là:',
+        options: ['5,8', '5,08', '5,008', '50,8'],
+        answer: 1,
+        explanation: `1 m² = 100 dm² nên 8 dm² = ${F(8, 100)} m² = 0,08 m².<br/>Vậy 5 m² 8 dm² = <strong>5,08 m²</strong>.`
+      },
+      {
+        id: 'd3k-4', topic: 'operations', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 4', tag: 'Trắc nghiệm',
+        text: 'Tính nhẩm: <strong>7,85 × 100 = ?</strong>',
+        options: ['78,5', '785', '0,0785', '7 850'],
+        answer: 1,
+        explanation: 'Nhân với 100 ta dịch dấu phẩy sang <strong>phải 2 chữ số</strong>: 7,85 → <strong>785</strong>.'
+      },
+      {
+        id: 'd3k-5', topic: 'circle', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 5', tag: 'Trắc nghiệm',
+        text: 'Trong một hình tròn, <strong>đường kính</strong> gấp mấy lần <strong>bán kính</strong>?',
+        options: ['2 lần', '3 lần', '4 lần', '3,14 lần'],
+        answer: 0,
+        explanation: 'Trong một hình tròn: <strong>d = r × 2</strong> nên đường kính luôn gấp <strong>2 lần</strong> bán kính.'
+      },
+      {
+        id: 'd3k-6', topic: 'trapezoid', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Diện tích hình thang có đáy lớn <strong>18 cm</strong>, đáy bé <strong>12 cm</strong>, chiều cao <strong>8 cm</strong> là:',
+        geo: { type: 'trapezoid', top: '12 cm', bottom: '18 cm', height: '8 cm' },
+        options: ['240 cm²', '120 cm²', '60 cm²', '150 cm²'],
+        answer: 1,
+        explanation: 'Diện tích hình thang:<br/>S = (18 + 12) × 8 : 2 = 30 × 4 = <strong>120 cm²</strong>.'
+      },
+      {
+        id: 'd3k-7', topic: 'circle', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 7', tag: 'Trắc nghiệm',
+        text: 'Một bánh xe đạp có <strong>bán kính 0,35 m</strong>. Khi bánh xe lăn trên mặt đất được <strong>1 vòng</strong> thì đi được quãng đường dài:',
+        geo: { type: 'circle', mode: 'radius', label: 'r = 0,35 m' },
+        options: ['1,099 m', '2,198 m', '0,38465 m', '4,396 m'],
+        answer: 1,
+        explanation: 'Quãng đường đi được khi bánh xe lăn 1 vòng chính bằng <strong>chu vi</strong> bánh xe:<br/>C = 0,35 × 2 × 3,14 = 0,7 × 3,14 = <strong>2,198 m</strong>.'
+      },
+      {
+        id: 'd3k-8', topic: 'compare-round', exam: 'de-3-kntt', source: 'Đề 03 (KNTT) • Câu 8', tag: 'Trắc nghiệm',
+        text: '<strong>Số tự nhiên x</strong> thỏa mãn <strong>14,2 &lt; x &lt; 15,1</strong> là:',
+        options: ['14', '15', '16', '13'],
+        answer: 1,
+        explanation: 'Số tự nhiên duy nhất nằm giữa 14,2 và 15,1 là <strong>15</strong>.'
+      },
+
+      // --- ĐỀ SỐ 6 (ÔN TẬP) (16 câu) ---
+      {
+        id: 'd6o-1a', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1a', tag: 'Điền khuyết → TN',
+        text: 'Số thập phân <strong>25,305</strong> đọc là:',
+        options: [
+          'Hai mươi lăm phẩy ba mươi lăm',
+          'Hai mươi lăm phẩy ba trăm linh năm',
+          'Hai trăm linh lăm phẩy ba trăm linh năm',
+          'Hai mươi lăm phẩy không ba năm'
+        ],
+        answer: 1,
+        explanation: 'Đọc phần nguyên “hai mươi lăm”, dấu “phẩy”, phần thập phân “ba trăm linh năm” → <strong>Hai mươi lăm phẩy ba trăm linh năm</strong>.'
+      },
+      {
+        id: 'd6o-1b', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1b', tag: 'Điền khuyết → TN',
+        text: 'Số gồm <strong>mười lăm và ba phần bảy</strong> viết là:',
+        options: [M(15, 3, 7), F(15, 7), M(15, 7, 3), F(18, 7)],
+        answer: 0,
+        explanation: `Phần nguyên là 15, phần phân số là ${F(3, 7)} → viết thành hỗn số <strong>${M(15, 3, 7)}</strong>.`
+      },
+      {
+        id: 'd6o-1c', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1c', tag: 'Điền khuyết → TN',
+        text: 'Số gồm <strong>32 đơn vị, 45 phần nghìn</strong> viết là:',
+        options: ['32,45', '32,045', '32,405', '32,0045'],
+        answer: 1,
+        explanation: 'Phần nguyên: 32. Phần thập phân có <strong>0 phần mười</strong>, 4 phần trăm, 5 phần nghìn (= 45 phần nghìn) → <strong>32,045</strong>.'
+      },
+      {
+        id: 'd6o-1d', topic: 'units', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1d', tag: 'Điền khuyết → TN',
+        text: '<strong>Héc-ta (ha)</strong> là diện tích của hình vuông có cạnh dài:',
+        options: ['10 m', '100 m', '1 000 m', '10 000 m'],
+        answer: 1,
+        explanation: 'Ta có 1 ha = 10 000 m² = 100 m × 100 m.<br/>Vậy 1 héc-ta là diện tích hình vuông có cạnh dài <strong>100 m</strong>.'
+      },
+      {
+        id: 'd6o-1e', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1e', tag: 'Điền khuyết → TN',
+        text: 'Chữ số <strong>3</strong> trong số <strong>24,536</strong> có giá trị là:',
+        options: ['3', F(3, 10), F(3, 100), F(3, 1000)],
+        answer: 2,
+        explanation: `Chữ số 3 đứng ở vị trí thứ hai sau dấu phẩy (hàng phần trăm) nên có giá trị là <strong>${F(3, 100)}</strong>.`
+      },
+      {
+        id: 'd6o-1g', topic: 'circle', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 1g', tag: 'Điền khuyết → TN',
+        text: 'Muốn tính <strong>diện tích hình tròn</strong> ta lấy:',
+        options: [
+          'bán kính nhân với 2 rồi nhân với 3,14',
+          'đường kính nhân với 3,14',
+          'bán kính nhân với bán kính rồi nhân với 3,14',
+          'đường kính nhân với đường kính rồi nhân với 3,14'
+        ],
+        answer: 2,
+        explanation: 'Công thức diện tích hình tròn: <strong>S = r × r × 3,14</strong> (bán kính nhân với bán kính rồi nhân với số 3,14).'
+      },
+      {
+        id: 'd6o-2a', topic: 'trapezoid', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2a', tag: 'Trắc nghiệm',
+        text: 'Trong các hình dưới đây, <strong>hình thang vuông</strong> là:',
+        geo: { type: 'trapezoid-choices' },
+        options: ['Hình A', 'Hình B', 'Hình C', 'Hình D'],
+        answer: 0,
+        explanation: '<strong>Hình A</strong> có hai cạnh đáy song song và một cạnh bên bên trái vuông góc với hai đáy (tạo thành hai góc vuông) → là <strong>hình thang vuông</strong>.'
+      },
+      {
+        id: 'd6o-2b', topic: 'units', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2b', tag: 'Trắc nghiệm',
+        text: 'Mẹ Ngân đi chợ mua <strong>1,2 kg táo</strong>, <strong>1 kg 300 g cam</strong>, <strong>900 g ổi</strong> và <strong>1,5 kg lê</strong>. Vậy loại trái cây mẹ Ngân đã mua <strong>nhiều nhất</strong> là:',
+        options: ['Táo', 'Cam', 'Ổi', 'Lê'],
+        answer: 3,
+        explanation: 'Đổi cùng đơn vị gam:<br/>• Táo: 1,2 kg = 1 200 g<br/>• Cam: 1 kg 300 g = 1 300 g<br/>• Ổi: 900 g<br/>• <strong>Lê: 1,5 kg = 1 500 g</strong> (nhiều nhất!).'
+      },
+      {
+        id: 'd6o-2c', topic: 'triangle', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2c', tag: 'Trắc nghiệm',
+        text: 'Tam giác có các góc <strong>30°, 60°, 90°</strong> là tam giác:',
+        options: ['Tam giác nhọn', 'Tam giác vuông', 'Tam giác tù', 'Tam giác đều'],
+        answer: 1,
+        explanation: 'Vì tam giác có một góc bằng <strong>90°</strong> (góc vuông) nên đó là <strong>tam giác vuông</strong>.'
+      },
+      {
+        id: 'd6o-2d', topic: 'compare-round', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2d', tag: 'Trắc nghiệm',
+        text: 'Bạn Mai nặng <strong>35,6 kg</strong>. Cân nặng của bạn Mai khi <strong>làm tròn đến số tự nhiên gần nhất</strong> là:',
+        options: ['35 kg', '36 kg', '35,7 kg', '37 kg'],
+        answer: 1,
+        explanation: 'Chữ số hàng phần mười là <strong>6 ≥ 5</strong> nên cộng thêm 1 vào 35 thành <strong>36 kg</strong>.'
+      },
+      {
+        id: 'd6o-2e', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2e', tag: 'Trắc nghiệm',
+        text: `Hỗn số ${M(8, 1, 4)} được chuyển thành số thập phân là:`,
+        options: ['8,25', '8,41', '8,14', '4,25'],
+        answer: 0,
+        explanation: `Đổi ${F(1, 4)} = ${F(25, 100)} = 0,25. Vậy ${M(8, 1, 4)} = <strong>8,25</strong>.`
+      },
+      {
+        id: 'd6o-2g', topic: 'triangle', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 2g', tag: 'Trắc nghiệm',
+        text: 'Một mảnh đất hình tam giác có <strong>tổng chiều cao và cạnh đáy là 27 cm</strong>, <strong>hiệu giữa chiều cao và cạnh đáy là 5 cm</strong>. Vậy diện tích của mảnh đất đó là:',
+        options: ['8,8 cm²', '88 dm²', '88 cm²', '88 m²'],
+        answer: 2,
+        explanation: 'Áp dụng bài toán tìm hai số khi biết tổng và hiệu:<br/>• Chiều cao: (27 + 5) : 2 = <strong>16 cm</strong><br/>• Cạnh đáy: 27 − 16 = <strong>11 cm</strong><br/>• Diện tích: S = (16 × 11) : 2 = <strong>88 cm²</strong>.',
+        tip: 'Chú ý đơn vị phải là cm² (không phải dm² hay m²)!'
+      },
+      {
+        id: 'd6o-3a', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 3a', tag: 'Đúng / Sai',
+        text: `Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“${M(12, 5, 4)} là hỗn số”`,
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 1,
+        explanation: `<strong>Sai!</strong> Vì phần phân số của hỗn số luôn phải <strong>bé hơn 1</strong> (tử số bé hơn mẫu số), nhưng ở đây ${F(5, 4)} &gt; 1.`
+      },
+      {
+        id: 'd6o-3b', topic: 'decimal-structure', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 3b', tag: 'Đúng / Sai',
+        text: `Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“${F(27, 10)} = ${M(2, 7, 10)}”`,
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 0,
+        explanation: `<strong>Đúng!</strong> Vì 27 : 10 = 2 dư 7 nên ${F(27, 10)} = ${M(2, 7, 10)} (thử lại: 2 × 10 + 7 = 27 ✓).`
+      },
+      {
+        id: 'd6o-3c', topic: 'operations', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 3c', tag: 'Đúng / Sai',
+        text: `Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“${F(2, 5)} + ${F(1, 2)} = ${F(3, 10)}”`,
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 1,
+        explanation: `<strong>Sai!</strong> Muốn cộng hai phân số khác mẫu ta phải quy đồng:<br/>${F(2, 5)} + ${F(1, 2)} = ${F(4, 10)} + ${F(5, 10)} = <strong>${F(9, 10)}</strong> (không phải ${F(3, 10)}!).`
+      },
+      {
+        id: 'd6o-3d', topic: 'operations', exam: 'de-6-on', source: 'Đề 6 (Ôn) • Câu 3d', tag: 'Đúng / Sai',
+        text: 'Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“<strong>23,45 × 0,01 = 23,45 : 10</strong>”',
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 1,
+        explanation: '<strong>Sai!</strong> Vì 23,45 × 0,01 = <strong>0,2345</strong> (bằng chia cho 100), còn 23,45 : 10 = <strong>2,345</strong>.'
+      },
+
+      // --- ĐỀ SỐ 7 (ÔN TẬP) (27 câu — đầy đủ cả TN & Tự luận) ---
+      {
+        id: 'd7o-1a', topic: 'decimal-structure', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 1a', tag: 'Điền khuyết → TN',
+        text: 'Số gồm <strong>ba mươi lăm đơn vị, bốn phần trăm</strong> được viết là:',
+        options: ['35,4', '35,04', '35,004', '3,504'],
+        answer: 1,
+        explanation: 'Phần nguyên: 35. Phần thập phân có 0 phần mười, 4 phần trăm → <strong>35,04</strong>.'
+      },
+      {
+        id: 'd7o-1b', topic: 'decimal-structure', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 1b', tag: 'Điền khuyết → TN',
+        text: `Hỗn số ${M(7, 9, 100)} viết thành số thập phân là:`,
+        options: ['7,9', '7,09', '7,009', '7,90'],
+        answer: 1,
+        explanation: `Đổi ${F(9, 100)} = 0,09 nên ${M(7, 9, 100)} = <strong>7,09</strong>.`
+      },
+      {
+        id: 'd7o-1c', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 1c', tag: 'Điền khuyết → TN',
+        text: 'Muốn nhân một số thập phân với <strong>10, 100, 1 000, ...</strong> ta chỉ việc chuyển dấu phẩy của số đó sang bên <strong>........</strong> lần lượt một, hai, ba, ... chữ số.',
+        options: ['trái', 'phải', 'giữa', 'đầu'],
+        answer: 1,
+        explanation: 'Nhân với 10, 100, 1 000... làm số lớn lên nên ta chuyển dấu phẩy sang bên <strong>phải</strong>.'
+      },
+      {
+        id: 'd7o-1d', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 1d', tag: 'Điền khuyết → TN',
+        text: 'Điền số thích hợp vào chỗ chấm: <strong>45,7 : 100 = ........</strong>',
+        options: ['4,57', '0,457', '0,0457', '4 570'],
+        answer: 1,
+        explanation: 'Chia cho 100 ta chuyển dấu phẩy sang <strong>trái 2 chữ số</strong>: 45,7 → <strong>0,457</strong>.'
+      },
+      {
+        id: 'd7o-2a', topic: 'triangle', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 2a', tag: 'Trắc nghiệm',
+        text: 'Công thức tính diện tích <strong>S</strong> của hình tam giác có độ dài đáy <strong>a</strong>, chiều cao <strong>h</strong> (cùng đơn vị đo) là:',
+        options: ['S = a × h', 'S = a × h : 2', 'S = (a + h) × 2', 'S = a × h × 2'],
+        answer: 1,
+        explanation: 'Muốn tính diện tích hình tam giác ta lấy độ dài đáy nhân với chiều cao (cùng đơn vị đo) rồi chia cho 2: <strong>S = a × h : 2</strong>.'
+      },
+      {
+        id: 'd7o-2b', topic: 'circle', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 2b', tag: 'Trắc nghiệm',
+        text: 'Trong cùng một hình tròn, <strong>đường kính</strong> dài gấp mấy lần <strong>bán kính</strong>?',
+        options: ['2 lần', '3 lần', '3,14 lần', '4 lần'],
+        answer: 0,
+        explanation: 'Đường kính luôn gấp <strong>2 lần</strong> bán kính (d = r × 2).'
+      },
+      {
+        id: 'd7o-2c', topic: 'circle', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 2c', tag: 'Trắc nghiệm',
+        text: 'Công thức tính <strong>chu vi C</strong> của hình tròn bán kính <strong>r</strong> là:',
+        options: ['C = r × r × 3,14', 'C = r × 3,14', 'C = r × 2 × 3,14', 'C = r × 2'],
+        answer: 2,
+        explanation: 'Chu vi hình tròn bán kính r là: <strong>C = r × 2 × 3,14</strong>.'
+      },
+      {
+        id: 'd7o-2d', topic: 'units', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 2d', tag: 'Trắc nghiệm',
+        text: '<strong>1 ha</strong> bằng bao nhiêu mét vuông?',
+        options: ['100 m²', '1 000 m²', '10 000 m²', '100 000 m²'],
+        answer: 2,
+        explanation: 'Theo bảng đơn vị đo diện tích: <strong>1 ha = 10 000 m²</strong>.'
+      },
+      {
+        id: 'd7o-3a', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 3a', tag: 'Tính nhẩm',
+        text: 'Tính nhẩm: <strong>38,5 × 10 = ........</strong>',
+        options: ['3,85', '385', '3 850', '38,50'],
+        answer: 1,
+        explanation: 'Nhân với 10 ta dịch dấu phẩy sang phải 1 chữ số: 38,5 → <strong>385</strong>.'
+      },
+      {
+        id: 'd7o-3b', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 3b', tag: 'Tính nhẩm',
+        text: 'Tính nhẩm: <strong>38,5 × 100 = ........</strong>',
+        options: ['385', '3 850', '38 500', '0,385'],
+        answer: 1,
+        explanation: 'Nhân với 100 ta dịch dấu phẩy sang phải 2 chữ số (thêm số 0): 38,5 → <strong>3 850</strong>.'
+      },
+      {
+        id: 'd7o-3c', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 3c', tag: 'Tính nhẩm',
+        text: 'Tính nhẩm: <strong>38,5 × 0,1 = ........</strong>',
+        options: ['3,85', '0,385', '385', '0,0385'],
+        answer: 0,
+        explanation: 'Nhân với 0,1 ta dịch dấu phẩy sang trái 1 chữ số: 38,5 → <strong>3,85</strong>.'
+      },
+      {
+        id: 'd7o-3d', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 3d', tag: 'Tính nhẩm',
+        text: 'Tính nhẩm: <strong>38,5 × 0,01 = ........</strong>',
+        options: ['3,85', '0,385', '0,0385', '3 850'],
+        answer: 1,
+        explanation: 'Nhân với 0,01 ta dịch dấu phẩy sang trái 2 chữ số: 38,5 → <strong>0,385</strong>.'
+      },
+      {
+        id: 'd7o-4a', topic: 'units', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 4a', tag: 'Điền khuyết → TN',
+        text: 'Viết số thích hợp vào chỗ chấm: <strong>6 m 8 cm = ........ m</strong>',
+        options: ['6,8', '6,08', '6,008', '60,8'],
+        answer: 1,
+        explanation: `1 m = 100 cm nên 8 cm = ${F(8, 100)} m = 0,08 m.<br/>Vậy 6 m 8 cm = <strong>6,08 m</strong>.`
+      },
+      {
+        id: 'd7o-4b', topic: 'units', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 4b', tag: 'Điền khuyết → TN',
+        text: 'Viết số thích hợp vào chỗ chấm: <strong>3 tấn 75 kg = ........ tấn</strong>',
+        options: ['3,75', '3,075', '3,0075', '37,5'],
+        answer: 1,
+        explanation: `1 tấn = 1 000 kg nên 75 kg = ${F(75, 1000)} tấn = 0,075 tấn.<br/>Vậy 3 tấn 75 kg = <strong>3,075 tấn</strong>.`
+      },
+      {
+        id: 'd7o-4c', topic: 'units', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 4c', tag: 'Điền khuyết → TN',
+        text: 'Viết số thích hợp vào chỗ chấm: <strong>12 m² 5 dm² = ........ m²</strong>',
+        options: ['12,5', '12,05', '12,005', '125'],
+        answer: 1,
+        explanation: `1 m² = 100 dm² nên 5 dm² = ${F(5, 100)} m² = 0,05 m².<br/>Vậy 12 m² 5 dm² = <strong>12,05 m²</strong>.`
+      },
+      {
+        id: 'd7o-4d', topic: 'units', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 4d', tag: 'Điền khuyết → TN',
+        text: 'Viết số thích hợp vào chỗ chấm: <strong>2 km² 30 ha = ........ ha</strong>',
+        options: ['2,30', '203', '230', '2 030'],
+        answer: 2,
+        explanation: '1 km² = 100 ha → 2 km² = 200 ha.<br/>Vậy 2 km² 30 ha = 200 + 30 = <strong>230 ha</strong>.'
+      },
+      {
+        id: 'd7o-5a', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 5a', tag: 'Đúng / Sai',
+        text: 'Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“<strong>4,8 × 0,1 = 48</strong>”',
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 1,
+        explanation: '<strong>Sai!</strong> Vì nhân với 0,1 là dịch dấu phẩy sang <strong>trái 1 chữ số</strong>: 4,8 × 0,1 = <strong>0,48</strong> (không phải 48!).'
+      },
+      {
+        id: 'd7o-5b', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 5b', tag: 'Đúng / Sai',
+        text: 'Phát biểu sau <strong>Đúng</strong> hay <strong>Sai</strong>?<br/>“<strong>36,5 : 0,01 = 3 650</strong>”',
+        options: ['Đúng (Đ)', 'Sai (S)'],
+        answer: 0,
+        explanation: '<strong>Đúng!</strong> Vì chia cho 0,01 bằng nhân với 100 (dịch dấu phẩy sang phải 2 chữ số): 36,5 → <strong>3 650</strong>.'
+      },
+      {
+        id: 'd7o-6', topic: 'circle', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 6', tag: 'Trắc nghiệm',
+        text: 'Một bồn hoa gồm một phần <strong>hình vuông cạnh 4 m</strong> và một phần là <strong>nửa hình tròn có đường kính 4 m</strong> (như hình vẽ). Diện tích bồn hoa đó là:',
+        geo: { type: 'square-semicircle', side: '4 m' },
+        options: ['22,28 m²', '28,56 m²', '41,12 m²', '16 m²'],
+        answer: 0,
+        explanation: '• Diện tích phần hình vuông: 4 × 4 = <strong>16 m²</strong>.<br/>• Bán kính nửa hình tròn: r = 4 : 2 = <strong>2 m</strong>.<br/>• Diện tích nửa hình tròn: (2 × 2 × 3,14) : 2 = <strong>6,28 m²</strong>.<br/>• Diện tích cả bồn hoa: 16 + 6,28 = <strong>22,28 m²</strong>.',
+        tip: 'Nhớ chia 2 cho nửa hình tròn và dùng bán kính r = 2 m (không dùng d = 4 m)!'
+      },
+      {
+        id: 'd7o-7a', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 7a', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>47,35 + 8,9</strong> = ?',
+        options: ['48,24', '55,25', '56,25', '56,15'],
+        answer: 2,
+        explanation: 'Đặt dấu phẩy thẳng cột: 47,35 + 8,90 = <strong>56,25</strong>.'
+      },
+      {
+        id: 'd7o-7b', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 7b', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>80,4 − 26,75</strong> = ?',
+        options: ['53,65', '54,65', '53,75', '54,35'],
+        answer: 0,
+        explanation: 'Viết 80,4 = 80,40 rồi trừ thẳng cột: 80,40 − 26,75 = <strong>53,65</strong>.<br/>(Thử lại: 53,65 + 26,75 = 80,40 ✓).'
+      },
+      {
+        id: 'd7o-7c', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 7c', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>23,6 × 4,5</strong> = ?',
+        options: ['10,62', '106,2', '106,5', '1 062'],
+        answer: 1,
+        explanation: 'Nhân như số tự nhiên: 236 × 45 = 10 620.<br/>Đếm phần thập phân có 1 + 1 = 2 chữ số → 106,20 = <strong>106,2</strong>.'
+      },
+      {
+        id: 'd7o-7d', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 7d', tag: 'Tự luận → TN',
+        text: 'Kết quả đặt tính rồi tính: <strong>91,8 : 3,6</strong> = ?',
+        options: ['2,55', '25,5', '25,05', '255'],
+        answer: 1,
+        explanation: 'Dịch dấu phẩy cả hai số sang phải 1 chữ số:<br/>91,8 : 3,6 = 918 : 36 = <strong>25,5</strong>.<br/>(Thử lại: 25,5 × 3,6 = 91,8 ✓).'
+      },
+      {
+        id: 'd7o-8a', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 8a', tag: 'Tính thuận tiện',
+        text: 'Tính bằng cách thuận tiện: <strong>4,7 × 6,8 + 4,7 × 3,2</strong> = ?',
+        options: ['4,7', '47', '470', '47,5'],
+        answer: 1,
+        explanation: 'Đặt thừa số chung 4,7:<br/>4,7 × (6,8 + 3,2) = 4,7 × 10 = <strong>47</strong>.'
+      },
+      {
+        id: 'd7o-8b', topic: 'operations', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 8b', tag: 'Tính thuận tiện',
+        text: 'Tính bằng cách thuận tiện: <strong>0,25 × 7,89 × 40</strong> = ?',
+        options: ['7,89', '78,9', '789', '0,789'],
+        answer: 1,
+        explanation: 'Nhóm hai số cho tròn chục:<br/>(0,25 × 40) × 7,89 = 10 × 7,89 = <strong>78,9</strong>.'
+      },
+      {
+        id: 'd7o-9a', topic: 'trapezoid', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 9a', tag: 'Tự luận → TN',
+        text: 'Một thửa ruộng hình thang có đáy lớn <strong>36 m</strong>, đáy bé <strong>24 m</strong>, chiều cao <strong>20 m</strong>. Tính <strong>diện tích</strong> thửa ruộng đó.',
+        geo: { type: 'trapezoid', top: '24 m', bottom: '36 m', height: '20 m' },
+        options: ['300 m²', '600 m²', '1 200 m²', '500 m²'],
+        answer: 1,
+        explanation: 'Diện tích thửa ruộng hình thang:<br/>S = (36 + 24) × 20 : 2 = 60 × 10 = <strong>600 m²</strong>.'
+      },
+      {
+        id: 'd7o-9b', topic: 'trapezoid', exam: 'de-7-on', source: 'Đề 7 (Ôn) • Câu 9b', tag: 'Tự luận → TN',
+        text: 'Tiếp bài trên: Thửa ruộng có diện tích <strong>600 m²</strong>. Trung bình cứ <strong>100 m² thu được 65 kg thóc</strong>. Hỏi cả thửa ruộng thu được bao nhiêu ki-lô-gam thóc?',
+        options: ['325 kg', '360 kg', '390 kg', '650 kg'],
+        answer: 2,
+        explanation: '• 600 m² gấp 100 m² số lần là: 600 : 100 = <strong>6 (lần)</strong>.<br/>• Số ki-lô-gam thóc thu được là: 65 × 6 = <strong>390 (kg)</strong>.'
+      },
+    ];
+
+    /**
+     * ============================================================================
+     * 4. STATE, LOCAL STORAGE & SOUND SYNTHESIS (TONE.JS)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'toan5_quiz_progress_v1';
+
+    let progress = loadProgress();
+    let appState = {
+      view: 'home',            // 'home' | 'theory' | 'quiz' | 'results'
+      homeTab: 'topics',       // 'topics' | 'exams' | 'mix'
+      selectedTopicId: null,   // Active topic id when viewing theory or quiz
+      selectedExamId: null,    // Active exam id when doing an exam
+      quizModeLabel: '',       // Displayed title inside quiz header
+      quizList: [],            // Array of prepared question objects (with mapped options)
+      quizIndex: 0,
+      answers: {},             // { [questionId]: selectedMappedIndex }
+      startedAt: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      showNavGrid: false,
+      showScratchpad: false,
+      scratchpadText: '',
+      resultFilter: 'all',     // 'all' | 'wrong' | 'right'
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      soundEnabled: true,
+      mixCount: 15,
+    };
+
+    // Safely load persisted progress from localStorage
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mastered: parsed.mastered || {},   // { [questionId]: true/false }
+            topicBest: parsed.topicBest || {}, // { [topicId]: { score, total, pct } }
+            examBest: parsed.examBest || {},   // { [examId]: { score, total, pct } }
+            theme: parsed.theme || null,
+            sound: parsed.sound !== undefined ? parsed.sound : true,
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load progress:', err);
+      }
+      return { mastered: {}, topicBest: {}, examBest: {}, theme: null, sound: true };
+    }
+
+    // Safely persist progress
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (err) {
+        console.warn('Could not save progress:', err);
+      }
+    }
+
+    // Apply saved or system theme
+    function initTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = progress.theme ? progress.theme === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', useDark);
+      appState.soundEnabled = progress.sound !== false;
+      updateSoundIcons();
+    }
+
+    function updateSoundIcons() {
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !appState.soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', appState.soundEnabled);
+    }
+
+    // Play pleasant feedback sound via Tone.js (fallback safely if blocked)
+    function playFeedbackSound(kind) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (Tone.context && Tone.context.state !== 'running') {
+          Tone.start().catch(() => {});
+        }
+        const synth = new Tone.Synth({
+          oscillator: { type: kind === 'correct' ? 'triangle' : 'sine' },
+          envelope: { attack: 0.01, decay: 0.14, sustain: 0.05, release: 0.25 },
+        }).toDestination();
+        synth.volume.value = -10;
+        const now = Tone.now();
+        if (kind === 'correct') {
+          synth.triggerAttackRelease('C5', '0.1', now);
+          synth.triggerAttackRelease('E5', '0.14', now + 0.08);
+          setTimeout(() => synth.dispose(), 600);
+        } else if (kind === 'wrong') {
+          synth.triggerAttackRelease('D3', '0.16', now);
+          setTimeout(() => synth.dispose(), 500);
+        } else if (kind === 'finish') {
+          synth.triggerAttackRelease('C5', '0.12', now);
+          synth.triggerAttackRelease('E5', '0.12', now + 0.1);
+          synth.triggerAttackRelease('G5', '0.18', now + 0.2);
+          synth.triggerAttackRelease('C6', '0.28', now + 0.34);
+          setTimeout(() => synth.dispose(), 1200);
+        }
+      } catch (err) {
+        // Silent fallback if audio context is unavailable
+      }
+    }
+
+    // Show subtle toast message
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-box');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // Custom confirmation modal helper (never uses confirm/alert)
+    let confirmCallback = null;
+    function showConfirm({ title, text, icon = '⚠️', okLabel = 'Đồng ý', onConfirm }) {
+      document.getElementById('modal-confirm-title').textContent = title;
+      document.getElementById('modal-confirm-text').textContent = text;
+      document.getElementById('modal-confirm-icon').textContent = icon;
+      document.getElementById('btn-confirm-ok').textContent = okLabel;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    // Open quick theory reference modal while in quiz
+    function openTheoryModal(topicId) {
+      const topic = TOPIC_MAP[topicId];
+      if (!topic) return;
+      document.getElementById('modal-theory-title').textContent = `Lý thuyết: ${topic.shortTitle}`;
+      document.getElementById('modal-theory-body').innerHTML = topic.theoryHTML;
+      const modal = document.getElementById('modal-theory');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTheoryModal() {
+      const modal = document.getElementById('modal-theory');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Fisher-Yates shuffle helper
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Format seconds as mm:ss
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Format decimal score nicely with Vietnamese comma
+    function formatScore10(correct, total) {
+      if (!total) return '0';
+      const val = Math.round(((correct / total) * 10) * 10) / 10;
+      return String(val).replace('.', ',');
+    }
+
+    // Lightweight CSS confetti burst for scores >= 80%
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const colors = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        layer.appendChild(piece);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 4200);
+    }
+
+    // Stop quiz timer if running
+    function stopTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+    }
+
+    // Start quiz timer
+    function startTimer() {
+      stopTimer();
+      appState.startedAt = Date.now();
+      appState.elapsedSeconds = 0;
+      appState.timerInterval = setInterval(() => {
+        appState.elapsedSeconds = Math.floor((Date.now() - appState.startedAt) / 1000);
+        const timerEl = document.getElementById('quiz-timer');
+        if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+      }, 1000);
+    }
+
+    /**
+     * Prepare a quiz list with optional question/option shuffling
+     */
+    function prepareQuizItems(rawList, shuffleQ, shuffleOpt) {
+      const ordered = shuffleQ ? shuffleArray(rawList) : [...rawList];
+      return ordered.map((q) => {
+        if (!shuffleOpt) {
+          return { ...q, mappedOptions: [...q.options], mappedAnswer: q.answer };
+        }
+        // Build dynamic index array so 2-option True/False questions shuffle safely
+        const indices = shuffleArray(q.options.map((_, i) => i));
+        return {
+          ...q,
+          mappedOptions: indices.map((idx) => q.options[idx]),
+          mappedAnswer: indices.indexOf(q.answer),
+        };
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 5. NAVIGATION & QUIZ ACTIONS
+     * ============================================================================
+     */
+    function goHome(tab) {
+      stopTimer();
+      appState.view = 'home';
+      if (tab) appState.homeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTopicTheory(topicId) {
+      stopTimer();
+      appState.selectedTopicId = topicId;
+      appState.selectedExamId = null;
+      appState.view = 'theory';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuizFromTopic(topicId) {
+      const topic = TOPIC_MAP[topicId];
+      const raw = QUESTIONS.filter((q) => q.topic === topicId);
+      appState.selectedTopicId = topicId;
+      appState.selectedExamId = null;
+      appState.quizModeLabel = topic.shortTitle;
+      appState.quizList = prepareQuizItems(raw, appState.shuffleQuestions, appState.shuffleOptions);
+      appState.quizIndex = 0;
+      appState.answers = {};
+      appState.showNavGrid = false;
+      appState.view = 'quiz';
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuizFromExam(examId) {
+      const exam = EXAMS.find((e) => e.id === examId);
+      const raw = QUESTIONS.filter((q) => q.exam === examId);
+      appState.selectedTopicId = null;
+      appState.selectedExamId = examId;
+      appState.quizModeLabel = exam.name;
+      appState.quizList = prepareQuizItems(raw, false, false);
+      appState.quizIndex = 0;
+      appState.answers = {};
+      appState.showNavGrid = false;
+      appState.view = 'quiz';
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startMixQuiz(count) {
+      const clamped = Math.min(count, QUESTIONS.length);
+      const raw = shuffleArray(QUESTIONS).slice(0, clamped);
+      appState.selectedTopicId = null;
+      appState.selectedExamId = null;
+      appState.quizModeLabel = `Tổng hợp ngẫu nhiên (${clamped} câu)`;
+      appState.quizList = prepareQuizItems(raw, false, true);
+      appState.quizIndex = 0;
+      appState.answers = {};
+      appState.showNavGrid = false;
+      appState.view = 'quiz';
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const wrongRaw = appState.quizList
+        .filter((q) => appState.answers[q.id] !== undefined && appState.answers[q.id] !== q.mappedAnswer)
+        .map((q) => QUESTIONS.find((orig) => orig.id === q.id))
+        .filter(Boolean);
+      if (!wrongRaw.length) return;
+      appState.quizList = prepareQuizItems(wrongRaw, false, false);
+      appState.quizIndex = 0;
+      appState.answers = {};
+      appState.showNavGrid = false;
+      appState.view = 'quiz';
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryCurrentSet() {
+      const origRaw = appState.quizList
+        .map((q) => QUESTIONS.find((orig) => orig.id === q.id))
+        .filter(Boolean);
+      appState.quizList = prepareQuizItems(origRaw, appState.shuffleQuestions, appState.shuffleOptions);
+      appState.quizIndex = 0;
+      appState.answers = {};
+      appState.showNavGrid = false;
+      appState.view = 'quiz';
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectAnswer(optIndex) {
+      const q = appState.quizList[appState.quizIndex];
+      if (!q || appState.answers[q.id] !== undefined || optIndex < 0 || optIndex >= q.mappedOptions.length) return;
+      appState.answers[q.id] = optIndex;
+      const isCorrect = optIndex === q.mappedAnswer;
+      progress.mastered[q.id] = isCorrect;
+      saveProgress();
+      playFeedbackSound(isCorrect ? 'correct' : 'wrong');
+      render();
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      const total = appState.quizList.length;
+      let correct = 0;
+      appState.quizList.forEach((q) => {
+        if (appState.answers[q.id] === q.mappedAnswer) correct++;
+      });
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      // Save best score for topic or exam
+      if (appState.selectedTopicId) {
+        const prev = progress.topicBest[appState.selectedTopicId];
+        if (!prev || pct >= prev.pct) {
+          progress.topicBest[appState.selectedTopicId] = { score: correct, total, pct };
+        }
+      } else if (appState.selectedExamId) {
+        const prev = progress.examBest[appState.selectedExamId];
+        if (!prev || pct >= prev.pct) {
+          progress.examBest[appState.selectedExamId] = { score: correct, total, pct };
+        }
+      }
+      saveProgress();
+
+      appState.resultFilter = 'all';
+      appState.view = 'results';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pct >= 80) {
+        playFeedbackSound('finish');
+        launchConfetti();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. VIEW RENDERERS (HOME, THEORY, QUIZ, RESULTS)
+     * ============================================================================
+     */
+    function render() {
+      const main = document.getElementById('app-main');
+      if (appState.view === 'home') {
+        main.innerHTML = renderHomeView();
+        bindHomeEvents();
+      } else if (appState.view === 'theory') {
+        main.innerHTML = renderTheoryView();
+        bindTheoryEvents();
+      } else if (appState.view === 'quiz') {
+        main.innerHTML = renderQuizView();
+        bindQuizEvents();
+      } else if (appState.view === 'results') {
+        main.innerHTML = renderResultsView();
+        bindResultsEvents();
+      }
+    }
+
+    /* ---------------------- HOME VIEW ---------------------- */
+    function renderHomeView() {
+      const totalQ = QUESTIONS.length;
+      const masteredCount = Object.values(progress.mastered).filter(Boolean).length;
+      const masteredPct = Math.round((masteredCount / totalQ) * 100);
+      const starsEarned = TOPICS.reduce((sum, t) => {
+        const b = progress.topicBest[t.id];
+        if (!b) return sum;
+        return sum + (b.pct >= 90 ? 3 : b.pct >= 70 ? 2 : b.pct >= 50 ? 1 : 0);
+      }, 0);
+
+      let contentHTML = '';
+
+      if (appState.homeTab === 'topics') {
+        contentHTML = `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${TOPICS.map((t, idx) => {
+              const qList = QUESTIONS.filter((q) => q.topic === t.id);
+              const done = qList.filter((q) => progress.mastered[q.id]).length;
+              const pct = Math.round((done / qList.length) * 100);
+              const best = progress.topicBest[t.id];
+              const stars = best ? (best.pct >= 90 ? 3 : best.pct >= 70 ? 2 : best.pct >= 50 ? 1 : 0) : 0;
+
+              return `
+                <article data-open-topic="${t.id}" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl p-5 border-2 ${t.borderClass} shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-3 mb-3.5">
+                      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${t.gradClass} text-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                        ${t.icon}
+                      </div>
+                      <div class="flex flex-col items-end gap-1">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${t.badgeClass}">${qList.length} câu</span>
+                        ${best ? `<span class="text-xs font-bold text-amber-500 tracking-wider">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-0.5">Dạng ${idx + 1}</div>
+                    <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug mb-1.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${t.shortTitle}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${t.subtitle}</p>
+                  </div>
+
+                  <div>
+                    <!-- Progress bar -->
+                    <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-slate-500 dark:text-slate-400">Đã làm đúng</span>
+                      <span class="tabular-nums text-slate-800 dark:text-slate-200">${done}/${qList.length} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-4">
+                      <div class="h-full rounded-full bg-gradient-to-r ${t.gradClass} transition-all duration-500" style="width:${pct}%"></div>
+                    </div>
+
+                    <button type="button" class="w-full py-2.5 px-4 rounded-2xl text-sm font-bold ${t.btnClass} shadow-sm flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98]">
+                      <span>📖 Lý thuyết & Làm bài</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (appState.homeTab === 'exams') {
+        contentHTML = `
+          <div class="mb-4 px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs sm:text-sm text-sky-900 dark:text-sky-200">
+            ℹ️ Đã tổng hợp <strong>13 đề khác nhau</strong>: <strong>Đề 4</strong> trùng ảnh nên được gộp gọn; các cặp <strong>Đề 5</strong>, <strong>Đề 6</strong>, <strong>Đề 7</strong> đều có 2 bản đề khác nhau (KNTT và Ôn tập).
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${EXAMS.map((ex) => {
+              const qList = QUESTIONS.filter((q) => q.exam === ex.id);
+              const best = progress.examBest[ex.id];
+              return `
+                <article data-open-exam="${ex.id}" class="cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">${qList.length} câu</span>
+                      ${best
+                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 tabular-nums">Cao nhất: ${formatScore10(best.score, best.total)}đ</span>`
+                        : `<span class="text-xs font-medium text-slate-400">Chưa làm</span>`}
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">${ex.name}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">${ex.note}</p>
+                  </div>
+                  <button type="button" class="w-full py-2.5 px-4 rounded-2xl text-sm font-bold bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white transition-colors">
+                    Làm nguyên đề →
+                  </button>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        contentHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm max-w-2xl mx-auto text-center">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-violet-500 to-pink-500 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">🎯</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Kiểm tra tổng hợp ngẫu nhiên</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">
+              Hệ thống sẽ trộn ngẫu nhiên câu hỏi từ cả <strong>7 dạng toán</strong> và tự động đảo đáp án A/B/C/D để em rèn phản xạ như thi thật.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+              ${[10, 15, 20, 30, 50].map((n) => `
+                <button type="button" data-mix-count="${n}" class="px-5 py-2.5 rounded-2xl font-bold text-sm border-2 transition-all ${appState.mixCount === n ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 text-slate-700 dark:text-slate-300'}">
+                  ${n} câu
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" id="btn-start-mix" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-base bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/25 transition-all active:scale-[0.98]">
+              Bắt đầu làm đề ${appState.mixCount} câu →
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Hero Banner -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 text-white p-6 sm:p-8 shadow-lg shadow-indigo-500/15">
+            <div class="absolute -right-8 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute right-12 bottom-0 w-32 h-32 rounded-full bg-sky-300/20 blur-xl pointer-events-none"></div>
+            <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div class="max-w-xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-3">
+                  <span>✨</span> Tổng hợp 13 đề thi • 7 dạng trọng tâm
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-2">Ôn Tập Toán Lớp 5 Cuối Kì I</h1>
+                <p class="text-sm sm:text-base text-indigo-50/95 leading-relaxed">
+                  Đọc kỹ <strong>lý thuyết cần nhớ</strong> có hình minh họa trước khi làm từng dạng toán để nắm chắc công thức và tránh bẫy đơn vị nhé!
+                </p>
+              </div>
+              <!-- Stats Box -->
+              <div class="flex sm:flex-col gap-2.5 shrink-0">
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-3 text-center flex-1 sm:min-w-[140px]">
+                  <div class="text-2xl font-extrabold tabular-nums">${masteredPct}%</div>
+                  <div class="text-[11px] font-medium text-indigo-100">Thành thạo (${masteredCount}/${totalQ})</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-2.5 text-center flex-1 sm:min-w-[140px] flex items-center justify-center gap-1.5">
+                  <span class="text-amber-300 text-lg">★</span>
+                  <span class="font-extrabold tabular-nums">${starsEarned}/${TOPICS.length * 3}</span>
+                  <span class="text-[11px] font-medium text-indigo-100">sao</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mode Tabs + Reset Progress -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800/90 gap-1">
+              <button type="button" data-tab="topics" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${appState.homeTab === 'topics' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}">
+                📚 Theo dạng (7)
+              </button>
+              <button type="button" data-tab="exams" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${appState.homeTab === 'exams' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}">
+                📄 Theo đề (13)
+              </button>
+              <button type="button" data-tab="mix" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${appState.homeTab === 'mix' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}">
+                🎯 Ngẫu nhiên
+              </button>
+            </div>
+
+            ${masteredCount > 0 || Object.keys(progress.topicBest).length > 0 ? `
+              <button type="button" id="btn-reset-progress" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
+                Xóa tiến độ làm bài
+              </button>
+            ` : ''}
+          </div>
+
+          ${contentHTML}
+        </div>
+      `;
+    }
+
+    /* ---------------------- THEORY VIEW (ALWAYS SHOWN BEFORE TOPIC QUIZ) ---------------------- */
+    function renderTheoryView() {
+      const t = TOPIC_MAP[appState.selectedTopicId];
+      if (!t) return '';
+      const qCount = QUESTIONS.filter((q) => q.topic === t.id).length;
+
+      return `
+        <div class="animate-view max-w-3xl mx-auto space-y-5">
+          <!-- Back button -->
+          <button type="button" id="btn-theory-back" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Quay lại danh sách dạng toán
+          </button>
+
+          <!-- Topic Header Banner -->
+          <div class="rounded-3xl bg-gradient-to-br ${t.gradClass} text-white p-6 shadow-md">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shrink-0">${t.icon}</div>
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-1.5">Bước 1: Lý thuyết cần nhớ</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold leading-snug">${t.title}</h1>
+                <p class="text-sm text-white/90 mt-1">${qCount} câu hỏi thực hành trích từ các đề đính kèm</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theory Cheat-Sheet Body -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            ${t.theoryHTML}
+          </section>
+
+          <!-- Quiz Options + Primary CTA -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border-2 ${t.borderClass} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Bước 2: Tùy chọn làm bài</div>
+              <label class="flex items-center gap-2.5 text-sm font-medium cursor-pointer select-none">
+                <input type="checkbox" id="chk-shuffle-q" ${appState.shuffleQuestions ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600" />
+                <span>Xáo trộn thứ tự câu hỏi</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-sm font-medium cursor-pointer select-none">
+                <input type="checkbox" id="chk-shuffle-opt" ${appState.shuffleOptions ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600" />
+                <span>Xáo trộn thứ tự đáp án A/B/C/D</span>
+              </label>
+            </div>
+
+            <button type="button" id="btn-start-topic-quiz" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-base ${t.btnClass} shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0">
+              <span>Bắt đầu làm bài (${qCount} câu)</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ---------------------- QUIZ VIEW ---------------------- */
+    function renderQuizView() {
+      const total = appState.quizList.length;
+      const idx = appState.quizIndex;
+      const q = appState.quizList[idx];
+      if (!q) return '';
+
+      const topic = TOPIC_MAP[q.topic];
+      const chosen = appState.answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const isCorrect = isAnswered && chosen === q.mappedAnswer;
+      const answeredCount = Object.keys(appState.answers).length;
+      const correctCount = appState.quizList.reduce((s, item) => s + (appState.answers[item.id] === item.mappedAnswer ? 1 : 0), 0);
+      const progressPct = Math.round(((idx + 1) / total) * 100);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      return `
+        <div class="animate-view max-w-3xl mx-auto space-y-4">
+          <!-- Quiz Top Controls Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <button type="button" id="btn-quiz-exit" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Thoát
+            </button>
+
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+                ✓ ${correctCount}/${answeredCount}
+              </span>
+              <span id="quiz-timer" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold tabular-nums text-slate-600 dark:text-slate-300">
+                ${formatTime(appState.elapsedSeconds)}
+              </span>
+              <button type="button" id="btn-open-theory-ref" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors">
+                📖 Lý thuyết
+              </button>
+              <button type="button" id="btn-toggle-scratch" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Mở giấy nháp nhanh">
+                ✏️ Nháp
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5 gap-2">
+              <span class="text-slate-700 dark:text-slate-200 truncate">${appState.quizModeLabel}</span>
+              <span class="tabular-nums text-indigo-600 dark:text-indigo-400 shrink-0">Câu ${idx + 1} / ${total}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-sky-500 transition-all duration-300" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Optional Collapsible Scratchpad -->
+          ${appState.showScratchpad ? `
+            <div class="bg-amber-50/70 dark:bg-slate-900 rounded-2xl p-3.5 border border-amber-200 dark:border-amber-800/70">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-amber-800 dark:text-amber-300">✏️ Giấy nháp nhanh (tính toán tạm)</span>
+                <button type="button" id="btn-clear-scratch" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline">Xóa nháp</button>
+              </div>
+              <textarea id="txt-scratchpad" rows="3" placeholder="Gõ phép tính nháp ở đây... VD: (14 + 8) x 5 : 2 = 55" class="w-full rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">${appState.scratchpadText}</textarea>
+            </div>
+          ` : ''}
+
+          <!-- Main Question Card -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <!-- Source & Topic Badges -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${q.source}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${topic.badgeClass}">${topic.shortTitle}</span>
+              ${q.tag ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${q.tag}</span>` : ''}
+            </div>
+
+            <!-- Question Text -->
+            <div class="text-base sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed">
+              ${q.text}
+            </div>
+
+            <!-- Optional Geometry Illustration -->
+            ${q.geo ? `
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-3 sm:p-4">
+                ${renderGeoSVG(q.geo)}
+              </div>
+            ` : ''}
+
+            <!-- 4 Option Buttons -->
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              ${q.mappedOptions.map((optHTML, oIdx) => {
+                let stateClass = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 text-slate-800 dark:text-slate-100 cursor-pointer';
+                let badgeClass = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+                let extraIcon = '';
+                let animClass = '';
+
+                if (isAnswered) {
+                  if (oIdx === q.mappedAnswer) {
+                    stateClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-400/40';
+                    badgeClass = 'bg-emerald-500 text-white border-emerald-500';
+                    extraIcon = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-extrabold text-lg">✓</span>';
+                    if (oIdx === chosen) animClass = 'animate-pop';
+                  } else if (oIdx === chosen && oIdx !== q.mappedAnswer) {
+                    stateClass = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+                    badgeClass = 'bg-rose-500 text-white border-rose-500';
+                    extraIcon = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-extrabold text-lg">✕</span>';
+                    animClass = 'animate-shake';
+                  } else {
+                    stateClass = 'bg-slate-50/60 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 text-slate-400 dark:text-slate-500 opacity-75';
+                    badgeClass = 'bg-slate-200/70 dark:bg-slate-800 text-slate-400 border-transparent';
+                  }
+                }
+
+                return `
+                  <button type="button" data-option-idx="${oIdx}" ${isAnswered ? 'disabled' : ''} class="w-full min-h-[58px] p-3.5 rounded-2xl border-2 text-left flex items-center gap-3 font-semibold text-sm sm:text-base transition-all active:scale-[0.985] ${stateClass} ${animClass}">
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${badgeClass}">${letters[oIdx]}</span>
+                    <span class="leading-snug">${optHTML}</span>
+                    ${extraIcon}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Instant Explanation Panel -->
+            ${isAnswered ? `
+              <div class="rounded-2xl p-4 sm:p-5 border-2 ${isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/80' : 'bg-rose-50/80 dark:bg-rose-950/35 border-rose-200 dark:border-rose-800/80'} space-y-2.5 animate-view">
+                <div class="flex items-center gap-2 font-extrabold text-base ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                  <span>${isCorrect ? '🎉 Chính xác! Làm tốt lắm!' : `💡 Chưa đúng rồi! Đáp án đúng là ${letters[q.mappedAnswer]}.`}</span>
+                </div>
+                <div class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <strong>Lời giải:</strong> ${q.explanation}
+                </div>
+                ${q.tip ? `
+                  <div class="px-3.5 py-2 rounded-xl bg-amber-100/80 dark:bg-amber-900/35 border border-amber-300/60 dark:border-amber-700/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                    <strong>Mẹo nhớ:</strong> ${q.tip}
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="text-xs text-slate-400 dark:text-slate-500 text-center">
+                Mẹo: Chạm chọn đáp án (hoặc nhấn phím <strong>${q.mappedOptions.length === 2 ? 'A / B' : 'A / B / C / D'}</strong> trên máy tính)
+              </div>
+            `}
+          </section>
+
+          <!-- Navigation Row -->
+          <div class="flex items-center justify-between gap-2.5 pt-1">
+            <button type="button" id="btn-prev-q" ${idx === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl font-bold text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              ← Trước
+            </button>
+
+            <button type="button" id="btn-toggle-nav-grid" class="px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Bảng câu (${answeredCount}/${total})
+            </button>
+
+            ${idx < total - 1
+              ? `<button type="button" id="btn-next-q" class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                  Tiếp →
+                 </button>`
+              : `<button type="button" id="btn-finish-q" class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                  Nộp bài ✓
+                 </button>`
+            }
+          </div>
+
+          <!-- Optional Question Jump Grid -->
+          ${appState.showNavGrid ? `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">Chọn nhanh câu hỏi:</div>
+              <div class="grid grid-cols-6 sm:grid-cols-10 gap-2">
+                ${appState.quizList.map((item, i) => {
+                  const ans = appState.answers[item.id];
+                  let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                  if (ans !== undefined) {
+                    cls = ans === item.mappedAnswer
+                      ? 'bg-emerald-500 text-white'
+                      : 'bg-rose-500 text-white';
+                  }
+                  const activeRing = i === idx ? 'ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900' : '';
+                  return `<button type="button" data-jump-idx="${i}" class="h-9 rounded-xl font-bold text-xs tabular-nums transition-transform active:scale-95 ${cls} ${activeRing}">${i + 1}</button>`;
+                }).join('')}
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <button type="button" id="btn-grid-finish" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  Xem kết quả ngay
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ---------------------- RESULTS VIEW ---------------------- */
+    function renderResultsView() {
+      const total = appState.quizList.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      appState.quizList.forEach((q) => {
+        const ans = appState.answers[q.id];
+        if (ans === undefined) skipped++;
+        else if (ans === q.mappedAnswer) correct++;
+        else wrong++;
+      });
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let message = 'Cố gắng hơn nữa nhé! Xem lại lý thuyết rồi thử sức lại nào.';
+      if (pct === 100) message = 'Xuất sắc tuyệt đối! Em đã nắm vững toàn bộ kiến thức rồi! 🏆';
+      else if (pct >= 90) message = 'Rất xuất sắc! Chỉ còn vài lỗi nhỏ nữa thôi! 🌟';
+      else if (pct >= 70) message = 'Làm tốt lắm! Ôn lại những câu sai để đạt điểm 10 nhé! 👍';
+      else if (pct >= 50) message = 'Khá tốt! Đọc kỹ giải thích các câu chưa đúng nhé! 💪';
+
+      const filteredList = appState.quizList.filter((q) => {
+        const ans = appState.answers[q.id];
+        if (appState.resultFilter === 'wrong') return ans !== undefined && ans !== q.mappedAnswer;
+        if (appState.resultFilter === 'right') return ans === q.mappedAnswer;
+        return true;
+      });
+
+      return `
+        <div class="animate-view max-w-3xl mx-auto space-y-5">
+          <!-- Summary Trophy Card -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
+            <div class="text-4xl tracking-widest text-amber-400">
+              ${'★'.repeat(stars)}<span class="text-slate-200 dark:text-slate-700">${'★'.repeat(3 - stars)}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hoàn thành: ${appState.quizModeLabel}</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-lg mx-auto">${message}</p>
+
+            <!-- Stat Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 p-3.5 border border-indigo-100 dark:border-indigo-900">
+                <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">${formatScore10(correct, total)}</div>
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Điểm (hệ 10)</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-3.5 border border-emerald-100 dark:border-emerald-900">
+                <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">${correct}</div>
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Câu đúng</div>
+              </div>
+              <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-3.5 border border-rose-100 dark:border-rose-900">
+                <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">${wrong}</div>
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Câu sai${skipped ? ` (${skipped} bỏ)` : ''}</div>
+              </div>
+              <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3.5 border border-slate-200 dark:border-slate-700">
+                <div class="text-2xl font-extrabold text-slate-700 dark:text-slate-200 tabular-nums">${formatTime(appState.elapsedSeconds)}</div>
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Thời gian</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-2.5 pt-3">
+              ${wrong > 0 ? `
+                <button type="button" id="btn-retry-wrong" class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">
+                  🔁 Làm lại câu sai (${wrong} câu)
+                </button>
+              ` : ''}
+              <button type="button" id="btn-retry-all" class="px-5 py-3 rounded-2xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                Làm lại từ đầu
+              </button>
+              ${appState.selectedTopicId ? `
+                <button type="button" id="btn-res-theory" class="px-5 py-3 rounded-2xl font-bold text-sm bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition-colors">
+                  📖 Xem lại lý thuyết
+                </button>
+              ` : ''}
+              <button type="button" id="btn-res-home" class="px-5 py-3 rounded-2xl font-bold text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                ← Trang chủ
+              </button>
+            </div>
+          </section>
+
+          <!-- Detailed Question Review -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-extrabold text-lg text-slate-900 dark:text-white">Xem lại lời giải chi tiết</h2>
+              <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 gap-1 text-xs font-bold">
+                <button type="button" data-res-filter="all" class="px-3 py-1.5 rounded-lg ${appState.resultFilter === 'all' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-300'}">Tất cả (${total})</button>
+                <button type="button" data-res-filter="wrong" class="px-3 py-1.5 rounded-lg ${appState.resultFilter === 'wrong' ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm' : 'text-slate-600 dark:text-slate-300'}">Sai (${wrong})</button>
+                <button type="button" data-res-filter="right" class="px-3 py-1.5 rounded-lg ${appState.resultFilter === 'right' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-300'}">Đúng (${correct})</button>
+              </div>
+            </div>
+
+            ${filteredList.length === 0 ? `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-sm text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                Không có câu hỏi nào trong mục lọc này.
+              </div>
+            ` : filteredList.map((q) => {
+              const ans = appState.answers[q.id];
+              const ok = ans === q.mappedAnswer;
+              const isSkip = ans === undefined;
+              return `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border-l-4 ${ok ? 'border-emerald-500' : isSkip ? 'border-slate-400' : 'border-rose-500'} border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.source}</span>
+                    <span class="text-xs font-extrabold ${ok ? 'text-emerald-600 dark:text-emerald-400' : isSkip ? 'text-slate-500' : 'text-rose-600 dark:text-rose-400'}">
+                      ${ok ? '✓ Đúng' : isSkip ? '○ Chưa làm' : '✕ Sai'}
+                    </span>
+                  </div>
+                  <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${q.text}</div>
+                  <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
+                    ${!isSkip && !ok ? `<span class="text-rose-600 dark:text-rose-400">Em chọn: <strong>${letters[ans]}. ${q.mappedOptions[ans]}</strong></span>` : ''}
+                    <span class="text-emerald-700 dark:text-emerald-400">Đáp án đúng: <strong>${letters[q.mappedAnswer]}. ${q.mappedOptions[q.mappedAnswer]}</strong></span>
+                  </div>
+                  <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl leading-relaxed">
+                    ${q.explanation}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 7. EVENT BINDINGS FOR EACH VIEW
+     * ============================================================================
+     */
+    function bindHomeEvents() {
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.homeTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-topic]').forEach((card) => {
+        card.addEventListener('click', () => openTopicTheory(card.dataset.openTopic));
+      });
+
+      document.querySelectorAll('[data-open-exam]').forEach((card) => {
+        card.addEventListener('click', () => startQuizFromExam(card.dataset.openExam));
+      });
+
+      document.querySelectorAll('[data-mix-count]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.mixCount = Number(btn.dataset.mixCount);
+          render();
+        });
+      });
+
+      const startMixBtn = document.getElementById('btn-start-mix');
+      if (startMixBtn) {
+        startMixBtn.addEventListener('click', () => startMixQuiz(appState.mixCount));
+      }
+
+      const resetBtn = document.getElementById('btn-reset-progress');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          showConfirm({
+            title: 'Xóa toàn bộ tiến độ?',
+            text: 'Tất cả điểm cao nhất và số câu đã làm đúng sẽ được đặt lại từ đầu.',
+            icon: '🗑️',
+            okLabel: 'Xóa tiến độ',
+            onConfirm: () => {
+              progress = { mastered: {}, topicBest: {}, examBest: {}, theme: progress.theme, sound: progress.sound };
+              saveProgress();
+              showToast('Đã xóa tiến độ làm bài!');
+              render();
+            },
+          });
+        });
+      }
+    }
+
+    function bindTheoryEvents() {
+      document.getElementById('btn-theory-back').addEventListener('click', () => goHome('topics'));
+      document.getElementById('chk-shuffle-q').addEventListener('change', (e) => {
+        appState.shuffleQuestions = e.target.checked;
+      });
+      document.getElementById('chk-shuffle-opt').addEventListener('change', (e) => {
+        appState.shuffleOptions = e.target.checked;
+      });
+      document.getElementById('btn-start-topic-quiz').addEventListener('click', () => {
+        startQuizFromTopic(appState.selectedTopicId);
+      });
+    }
+
+    function bindQuizEvents() {
+      document.getElementById('btn-quiz-exit').addEventListener('click', () => {
+        const answeredCount = Object.keys(appState.answers).length;
+        if (answeredCount === 0) {
+          goHome();
+          return;
+        }
+        showConfirm({
+          title: 'Thoát bài làm hiện tại?',
+          text: `Em đã làm ${answeredCount}/${appState.quizList.length} câu. Thoát ra sẽ không tính điểm lượt này.`,
+          icon: '🚪',
+          okLabel: 'Thoát về trang chủ',
+          onConfirm: () => goHome(),
+        });
+      });
+
+      document.getElementById('btn-open-theory-ref').addEventListener('click', () => {
+        const q = appState.quizList[appState.quizIndex];
+        if (q) openTheoryModal(q.topic);
+      });
+
+      document.getElementById('btn-toggle-scratch').addEventListener('click', () => {
+        appState.showScratchpad = !appState.showScratchpad;
+        render();
+      });
+
+      const txtScratch = document.getElementById('txt-scratchpad');
+      if (txtScratch) {
+        txtScratch.addEventListener('input', (e) => {
+          appState.scratchpadText = e.target.value;
+        });
+      }
+      const btnClearScratch = document.getElementById('btn-clear-scratch');
+      if (btnClearScratch) {
+        btnClearScratch.addEventListener('click', () => {
+          appState.scratchpadText = '';
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-option-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => selectAnswer(Number(btn.dataset.optionIdx)));
+      });
+
+      const prevBtn = document.getElementById('btn-prev-q');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (appState.quizIndex > 0) {
+            appState.quizIndex--;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById('btn-next-q');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (appState.quizIndex < appState.quizList.length - 1) {
+            appState.quizIndex++;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      const finishBtn = document.getElementById('btn-finish-q');
+      if (finishBtn) {
+        finishBtn.addEventListener('click', () => handleFinishRequest());
+      }
+
+      const gridToggle = document.getElementById('btn-toggle-nav-grid');
+      if (gridToggle) {
+        gridToggle.addEventListener('click', () => {
+          appState.showNavGrid = !appState.showNavGrid;
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-jump-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.quizIndex = Number(btn.dataset.jumpIdx);
+          appState.showNavGrid = false;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const gridFinish = document.getElementById('btn-grid-finish');
+      if (gridFinish) {
+        gridFinish.addEventListener('click', () => handleFinishRequest());
+      }
+    }
+
+    function handleFinishRequest() {
+      const skipped = appState.quizList.length - Object.keys(appState.answers).length;
+      if (skipped > 0) {
+        showConfirm({
+          title: 'Nộp bài sớm?',
+          text: `Còn ${skipped} câu chưa làm. Em vẫn muốn nộp bài và xem kết quả luôn chứ?`,
+          icon: '📝',
+          okLabel: 'Nộp bài',
+          onConfirm: () => finishQuiz(),
+        });
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function bindResultsEvents() {
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (retryWrongBtn) retryWrongBtn.addEventListener('click', retryWrongQuestions);
+
+      document.getElementById('btn-retry-all').addEventListener('click', retryCurrentSet);
+
+      const resTheoryBtn = document.getElementById('btn-res-theory');
+      if (resTheoryBtn) {
+        resTheoryBtn.addEventListener('click', () => openTopicTheory(appState.selectedTopicId));
+      }
+
+      document.getElementById('btn-res-home').addEventListener('click', () => goHome());
+
+      document.querySelectorAll('[data-res-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.resultFilter = btn.dataset.resFilter;
+          render();
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 8. GLOBAL HEADER, MODALS & KEYBOARD SHORTCUTS
+     * ============================================================================
+     */
+    function initGlobalEvents() {
+      document.getElementById('btn-home-logo').addEventListener('click', () => {
+        if (appState.view === 'quiz' && Object.keys(appState.answers).length > 0) {
+          showConfirm({
+            title: 'Quay về trang chủ?',
+            text: 'Lượt làm bài hiện tại chưa nộp sẽ không được lưu điểm.',
+            icon: '🏠',
+            okLabel: 'Về trang chủ',
+            onConfirm: () => goHome(),
+          });
+        } else {
+          goHome();
+        }
+      });
+
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        progress.theme = isDark ? 'dark' : 'light';
+        saveProgress();
+      });
+
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        progress.sound = appState.soundEnabled;
+        saveProgress();
+        updateSoundIcons();
+        showToast(appState.soundEnabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+      });
+
+      // Modal close handlers
+      document.getElementById('btn-close-theory-modal').addEventListener('click', closeTheoryModal);
+      document.getElementById('modal-theory').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-theory') closeTheoryModal();
+      });
+
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+      document.getElementById('modal-confirm').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-confirm') closeConfirm();
+      });
+
+      // Keyboard shortcuts during quiz (A-D or 1-4 to pick, Enter/ArrowRight for next)
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+        if (e.key === 'Escape') {
+          closeTheoryModal();
+          closeConfirm();
+          return;
+        }
+        if (appState.view !== 'quiz') return;
+        const keyMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        const lower = e.key.toLowerCase();
+        if (lower in keyMap) {
+          const curQ = appState.quizList[appState.quizIndex];
+          if (curQ && keyMap[lower] < curQ.mappedOptions.length) {
+            selectAnswer(keyMap[lower]);
+          }
+        } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+          const q = appState.quizList[appState.quizIndex];
+          if (q && appState.answers[q.id] !== undefined) {
+            if (appState.quizIndex < appState.quizList.length - 1) {
+              appState.quizIndex++;
+              render();
+            } else {
+              handleFinishRequest();
+            }
+          }
+        } else if (e.key === 'ArrowLeft' && appState.quizIndex > 0) {
+          appState.quizIndex--;
+          render();
+        }
+      });
+    }
+
+    // Boot application safely once DOM is ready
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        initTheme();
+        initGlobalEvents();
+        render();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
